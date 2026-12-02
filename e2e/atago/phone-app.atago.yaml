@@ -5,7 +5,7 @@ scenarios:
 - name: a raffle on a page that stays up, switches the language and autosaves
   steps:
   - fixture:
-      file: raffle.txt
+      path: raffle.txt
       content: |
         wait 20
         pick 2
@@ -34,7 +34,7 @@ scenarios:
 - name: check names a missing autosave event, a language the game lacks and an unknown button style
   steps:
   - fixture:
-      file: app/game.yaml
+      path: app/game.yaml
       content: |
         schema_version: 11
         id: app
@@ -47,7 +47,7 @@ scenarios:
           auto_read: true
           phone: {card: '#ffffff', soft: '#f1f7f5', mark: '#ffb020'}
   - fixture:
-      file: app/data/world.yaml
+      path: app/data/world.yaml
       content: |
         locations:
           desk: {name: Desk, bare: true}

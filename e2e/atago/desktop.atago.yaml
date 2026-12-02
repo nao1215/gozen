@@ -8,8 +8,8 @@ scenarios:
   - run:
       command: gozen new source --id desktop-roundtrip
   - assert: {exit_code: 0}
-  - fixture: {file: source/main.go, content: 'package main'}
-  - fixture: {file: source/saves/private.json, content: '{}'}
+  - fixture: {path: source/main.go, content: 'package main'}
+  - fixture: {path: source/saves/private.json, content: '{}'}
   - run:
       command: gozen export --out=package --runtime "${env:GOZEN_RUNTIME}" source --format json
   - assert:
@@ -33,7 +33,7 @@ scenarios:
       command: python3 -c "import os; os.rename('package', 'moved'); os.rename('source', 'source-retired'); os.mkdir('empty-tools')"
   - assert: {exit_code: 0}
   - fixture:
-      file: save.txt
+      path: save.txt
       content: |
         gap 12
         wait 10
@@ -66,7 +66,7 @@ scenarios:
         - {path: '$.data.argv[0]', equals: gozen}
         - {path: '$.data.argv[1]', equals: run}
   - fixture:
-      file: load.txt
+      path: load.txt
       content: |
         gap 12
         wait 10
@@ -115,7 +115,7 @@ scenarios:
   - {metadata: '{"version":"obsolete","target":"unknown"}', message: 'runtime is obsolete'}
   steps:
   - fixture:
-      file: runtime/runtime.json
+      path: runtime/runtime.json
       content: '${metadata}'
   - run:
       command: gozen export source --out output --runtime runtime
@@ -127,7 +127,7 @@ scenarios:
 
 - name: desktop never replaces an existing output
   steps:
-  - fixture: {file: output/keep.txt, content: original}
+  - fixture: {path: output/keep.txt, content: original}
   - run:
       command: gozen export source --out output --runtime absent
   - assert:
@@ -205,7 +205,7 @@ scenarios:
       command: python3 '${specdir}/fixtures/phone-package/prepare.py' '${specdir}/fixtures/game' host
   - assert: {exit_code: 0}
   - fixture:
-      file: host/data/phone.yaml
+      path: host/data/phone.yaml
       content: |
         events:
           phone_home:
@@ -226,7 +226,7 @@ scenarios:
           phone_store:
             do: [{phone: {app: store, title: Game library}}]
   - fixture:
-      file: play.txt
+      path: play.txt
       content: |
         gap 20
         wait 100
@@ -344,7 +344,7 @@ scenarios:
       command: python3 '${specdir}/fixtures/phone-package/prepare.py' '${specdir}/fixtures/game' host
   - assert: {exit_code: 0}
   - fixture:
-      file: phone.yaml
+      path: phone.yaml
       content: |
         phone:
           catalog: apps/catalog.yaml

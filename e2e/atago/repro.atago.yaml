@@ -25,7 +25,7 @@ scenarios:
 - name: refuse reproduction after recruit
   steps:
   - fixture:
-      file: unsupported.jsonl
+      path: unsupported.jsonl
       content: |
         {"t":"start","tick":0,"exact_version":3,"game_dir":"fixture-game","seed":7}
         {"t":"unsupported_script","tick":2,"operation":"recruit"}
@@ -40,7 +40,7 @@ scenarios:
 - name: refuse reproduction after guarantee-recruit
   steps:
   - fixture:
-      file: unsupported.jsonl
+      path: unsupported.jsonl
       content: |
         {"t":"start","tick":0,"exact_version":3,"game_dir":"fixture-game","seed":7}
         {"t":"unsupported_script","tick":2,"operation":"guarantee-recruit"}
@@ -55,7 +55,7 @@ scenarios:
 - name: refuse reproduction after battle-hp
   steps:
   - fixture:
-      file: unsupported.jsonl
+      path: unsupported.jsonl
       content: |
         {"t":"start","tick":0,"exact_version":3,"game_dir":"fixture-game","seed":7}
         {"t":"battle_setup","tick":2,"hp":1}
@@ -70,7 +70,7 @@ scenarios:
 - name: refuse reproduction of dev_set
   steps:
   - fixture:
-      file: unsupported.jsonl
+      path: unsupported.jsonl
       content: |
         {"t":"start","tick":0,"exact_version":3,"game_dir":"fixture-game","seed":7}
         {"t":"dev_set","tick":2}
@@ -93,7 +93,7 @@ scenarios:
 - name: refuse reproduction of dev_do
   steps:
   - fixture:
-      file: unsupported.jsonl
+      path: unsupported.jsonl
       content: |
         {"t":"start","tick":0,"exact_version":3,"game_dir":"fixture-game","seed":7}
         {"t":"dev_do","tick":2}
@@ -116,7 +116,7 @@ scenarios:
 - name: refuse reproduction of jump
   steps:
   - fixture:
-      file: unsupported.jsonl
+      path: unsupported.jsonl
       content: |
         {"t":"start","tick":0,"exact_version":3,"game_dir":"fixture-game","seed":7}
         {"t":"jump","tick":2}
@@ -139,7 +139,7 @@ scenarios:
 - name: refuse reproduction of future_kind
   steps:
   - fixture:
-      file: unsupported.jsonl
+      path: unsupported.jsonl
       content: |
         {"t":"start","tick":0,"exact_version":3,"game_dir":"fixture-game","seed":7}
         {"t":"future_kind","tick":2}
@@ -162,7 +162,7 @@ scenarios:
 - name: refuse unsubmitted text only at and after its tick
   steps:
   - fixture:
-      file: typed.jsonl
+      path: typed.jsonl
       content: |
         {"t":"start","tick":0,"exact_version":3,"game_dir":"fixture-game","seed":7}
         {"t":"text_input","tick":2}
@@ -185,7 +185,7 @@ scenarios:
 - name: refuse traces predating source markers
   steps:
   - fixture:
-      file: old.jsonl
+      path: old.jsonl
       content: |
         {"t":"start","tick":0,"game_dir":"fixture-game","seed":7}
         {"t":"end","tick":2}

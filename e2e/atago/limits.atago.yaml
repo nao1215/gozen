@@ -7,10 +7,10 @@ scenarios:
   - {steps: '10001'}
   - {steps: '9223372036854775807'}
   steps:
-  - fixture: {file: g/game.yaml, content: "schema_version: 3\nid: limits\nstart: {location: map, party: [scout]}\n"}
-  - fixture: {file: g/assets/x.png, from: fixtures/limits/width-8192.png}
+  - fixture: {path: g/game.yaml, content: "schema_version: 3\nid: limits\nstart: {location: map, party: [scout]}\n"}
+  - fixture: {path: g/assets/x.png, from: fixtures/limits/width-8192.png}
   - fixture:
-      file: g/data/world.yaml
+      path: g/data/world.yaml
       content: |
         classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}
         actors: {scout: {class: walker}}
@@ -29,7 +29,7 @@ scenarios:
       stderr: {equals: ''}
       changes: {created: [], modified: [], deleted: []}
   - fixture:
-      file: g/data/world.yaml
+      path: g/data/world.yaml
       content: |
         classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}
         actors: {scout: {class: walker}}
@@ -47,10 +47,10 @@ scenarios:
       stderr: {equals: ''}
 - name: enemy count is rejected above the display limit and accepts its boundary
   steps:
-  - fixture: {file: g/game.yaml, content: "id: limits\nstart: {location: camp, party: [scout]}\n"}
-  - fixture: {file: g/assets/x.png, from: fixtures/limits/width-8192.png}
+  - fixture: {path: g/game.yaml, content: "id: limits\nstart: {location: camp, party: [scout]}\n"}
+  - fixture: {path: g/assets/x.png, from: fixtures/limits/width-8192.png}
   - fixture:
-      file: g/data/world.yaml
+      path: g/data/world.yaml
       content: |
         classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}
         actors: {scout: {class: walker}}
@@ -64,7 +64,7 @@ scenarios:
       stdout: {contains: ['"path":"troops.crowd.members"', '"code":"GZN1106"', 'at most 32']}
       stderr: {equals: ''}
   - fixture:
-      file: g/data/world.yaml
+      path: g/data/world.yaml
       content: |
         classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}
         actors: {scout: {class: walker}}
@@ -79,21 +79,21 @@ scenarios:
       stderr: {equals: ''}
 - name: oversized image is rejected and replacing it with the boundary image repairs the game
   steps:
-  - fixture: {file: g/game.yaml, content: "id: limits\nstart: {location: camp, party: [scout]}\n"}
+  - fixture: {path: g/game.yaml, content: "id: limits\nstart: {location: camp, party: [scout]}\n"}
   - fixture:
-      file: g/data/world.yaml
+      path: g/data/world.yaml
       content: |
         classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}
         actors: {scout: {class: walker}}
         skills: {attack: {}, guard: {}}
         locations: {camp: {background: x.png}}
-  - fixture: {file: g/assets/x.png, from: fixtures/limits/width-8193.png}
+  - fixture: {path: g/assets/x.png, from: fixtures/limits/width-8193.png}
   - run: {command: 'gozen check --only structure --format json g'}
   - assert:
       exit_code: 1
       stdout: {contains: ['"path":"locations.camp.background"', '"code":"GZN1106"', 'picture dimensions 8193x1']}
       stderr: {equals: ''}
-  - fixture: {file: g/assets/x.png, from: fixtures/limits/width-8192.png}
+  - fixture: {path: g/assets/x.png, from: fixtures/limits/width-8192.png}
   - run: {command: 'gozen check --only structure --format json g'}
   - assert:
       exit_code: 0
@@ -104,22 +104,22 @@ scenarios:
   - {face: normal}
   - {face: alternate}
   steps:
-  - fixture: {file: g/game.yaml, content: "schema_version: 8\nid: portrait-budget\nstart: {location: hall, party: []}\nui: {message: novel}\n"}
+  - fixture: {path: g/game.yaml, content: "schema_version: 8\nid: portrait-budget\nstart: {location: hall, party: []}\nui: {message: novel}\n"}
   - fixture:
-      file: g/data/world.yaml
+      path: g/data/world.yaml
       content: |
         actors: {guide: {name: Guide, faces: portraits/guide}}
         locations:
           hall:
             actions: [{label: Talk, do: [{say: {who: guide, text: Hello.}}]}]
-  - fixture: {file: g/assets/portraits/guide/normal.png, from: fixtures/limits/width-8192.png}
-  - fixture: {file: 'g/assets/portraits/guide/${face}.png', from: fixtures/limits/width-8193.png}
+  - fixture: {path: g/assets/portraits/guide/normal.png, from: fixtures/limits/width-8192.png}
+  - fixture: {path: 'g/assets/portraits/guide/${face}.png', from: fixtures/limits/width-8193.png}
   - run: {command: 'gozen check --only structure --format json g'}
   - assert:
       exit_code: 1
       stdout: {contains: ['"path":"actors.guide.faces"', '"code":"GZN1106"', 'portraits/guide/${face}.png', 'picture dimensions 8193x1']}
       stderr: {equals: ''}
-  - fixture: {file: 'g/assets/portraits/guide/${face}.png', from: fixtures/limits/width-8192.png}
+  - fixture: {path: 'g/assets/portraits/guide/${face}.png', from: fixtures/limits/width-8192.png}
   - run: {command: 'gozen check --only structure --format json g'}
   - assert:
       exit_code: 0

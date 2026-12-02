@@ -5,7 +5,7 @@ scenarios:
 - name: sim campaign measures a campaign, the same for the same seed
   steps:
   - fixture:
-      file: war/game.yaml
+      path: war/game.yaml
       content: |
         schema_version: 5
         id: war
@@ -20,7 +20,7 @@ scenarios:
             attack: {label: Attack, general: ready, target: border, march: true}
             draft: {label: Draft, general: any, do: [{set: {general.troops: "general.troops + 100"}}]}
   - fixture:
-      file: war/data/world.yaml
+      path: war/data/world.yaml
       content: |
         classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}
         actors: {scout: {name: Scout, class: walker}}
@@ -91,14 +91,14 @@ scenarios:
 - name: check reports a border written on one side and an unknown owner
   steps:
   - fixture:
-      file: bad/game.yaml
+      path: bad/game.yaml
       content: |
         schema_version: 5
         id: bad
         start: {location: hall, party: [scout]}
         campaign: {location: hall, player: blue, orders: {wait: {label: Wait}}}
   - fixture:
-      file: bad/data/world.yaml
+      path: bad/data/world.yaml
       content: |
         classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}
         actors: {scout: {class: walker}}

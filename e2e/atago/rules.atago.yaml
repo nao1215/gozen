@@ -5,7 +5,7 @@ scenarios:
 - name: buy and sell trade at the shop's prices and equip moves an item between bag and slot
   steps:
   - fixture:
-      file: trade.txt
+      path: trade.txt
       content: |
         wait 5
         do buy: {shop: stall, item: tonic, count: 2}
@@ -45,7 +45,7 @@ scenarios:
 - name: equip_stones wears a stone set and the fusion screen makes one stone of two
   steps:
   - fixture:
-      file: stones.txt
+      path: stones.txt
       content: |
         wait 5
         do equip_stones: {actor: '"mender"', set: '"dusk"'}
@@ -82,7 +82,7 @@ scenarios:
 - name: a checkpoint is kept in a save and restored by a second process
   steps:
   - fixture:
-      file: mark.txt
+      path: mark.txt
       content: |
         wait 5
         do checkpoint: resumed
@@ -105,7 +105,7 @@ scenarios:
         - {path: $.state.checkpoint.event, equals: resumed}
         - {path: $.state.vars.depth, equals: 7}
   - fixture:
-      file: restore.txt
+      path: restore.txt
       content: |
         wait 20
         press ok
@@ -137,7 +137,7 @@ scenarios:
 - name: a lost battle offers a retry, then runs the game over event, and on_lose replaces it
   steps:
   - fixture:
-      file: lose.txt
+      path: lose.txt
       content: |
         wait 5
         do move: yard
@@ -185,7 +185,7 @@ scenarios:
 - name: a fully walked dungeon opens the wall its complete commands name
   steps:
   - fixture:
-      file: cellar.txt
+      path: cellar.txt
       content: |
         wait 5
         do move: cellar
@@ -221,7 +221,7 @@ scenarios:
 - name: a shown picture and a seen scene unlock their gallery entries, and a gallery file opens them at the start
   steps:
   - fixture:
-      file: marker.txt
+      path: marker.txt
       content: |
         wait 5
         do call: marker
@@ -243,7 +243,7 @@ scenarios:
   # A scripted play does not write the gallery file, so the second process reads one
   # as a player's earlier session would have left it.
   - fixture:
-      file: saves/gallery.json
+      path: saves/gallery.json
       content: '{"format_version": 1, "game_id": "e2e-outfitting", "unlocks": {"cg:mote.png": true}}'
   - run:
       command: gozen sim script "${specdir}/fixtures/outfitting" --start depot --script marker.txt --save-dir saves --trace again.jsonl
@@ -263,7 +263,7 @@ scenarios:
 - name: capture fills the party then the reserve, reserve swaps a monster in and release removes one
   steps:
   - fixture:
-      file: ranch.txt
+      path: ranch.txt
       content: |
         wait 5
         do capture: drip_slime
@@ -316,7 +316,7 @@ scenarios:
 - name: stone_suggest plans the strongest stones without wearing them and stone_apply wears them
   steps:
   - fixture:
-      file: advice.txt
+      path: advice.txt
       content: |
         wait 5
         do stone_suggest: tip
@@ -353,7 +353,7 @@ scenarios:
 - name: an aside follows its speaker's line once, affect changes states and fighters duel alone
   steps:
   - fixture:
-      file: chat.txt
+      path: chat.txt
       content: |
         wait 5
         do call: chat

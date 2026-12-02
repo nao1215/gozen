@@ -62,7 +62,7 @@ scenarios:
         - {path: '$.data.decisions[12].id', equals: yaml}
         - {path: '$.data.decisions[12].status', equals: fail}
       stderr: {equals: ''}
-      file: {path: checkout/data/schema/types.schema.json, equals: "{}\n"}
+      file: {path: checkout/data/schema/types.schema.json, equals_bytes: "{}\n"}
 - name: invalid invocation has structured diagnostics and exit two
   steps:
   - run:
@@ -88,7 +88,7 @@ scenarios:
 - name: reproduction writes artifacts without running the game
   steps:
   - fixture:
-      file: trace.jsonl
+      path: trace.jsonl
       content: |
         {"t":"start","tick":0,"exact_version":3,"game_dir":"nonexistent neutral game","seed":7,"setup":{"save_data":{"slot.json":"e30="}}}
         {"t":"input","tick":1,"press":["ok"]}
@@ -113,7 +113,7 @@ scenarios:
   - assert:
       file: {path: bundle space/trace.jsonl, contains: '"t":"repro","tick":60'}
   - assert:
-      file: {path: bundle space/saves/slot.json, equals: '{}'}
+      file: {path: bundle space/saves/slot.json, equals_bytes: '{}'}
   - assert:
       file: {path: bundle space/shots, exists: false}
   - run:

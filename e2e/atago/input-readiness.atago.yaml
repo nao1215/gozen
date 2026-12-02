@@ -6,7 +6,7 @@ scenarios:
   tags: [graphics]
   steps:
   - fixture:
-      file: card.txt
+      path: card.txt
       content: |
         wait 20
         do open: board
@@ -29,7 +29,7 @@ scenarios:
   tags: [graphics]
   steps:
   - fixture:
-      file: phone.txt
+      path: phone.txt
       content: |
         wait 20
         do open: board
@@ -49,7 +49,7 @@ scenarios:
 - name: simulated phone lines resume the event
   steps:
   - fixture:
-      file: phone-sim.txt
+      path: phone-sim.txt
       content: |
         wait 20
         do open: board
@@ -69,7 +69,7 @@ scenarios:
   tags: [graphics]
   steps:
   - fixture:
-      file: phone-press.txt
+      path: phone-press.txt
       content: |
         wait 20
         do open: board
@@ -92,7 +92,7 @@ scenarios:
 - name: simulated-phone_timeout waits and expires before continuing
   steps:
   - fixture:
-      file: simulated-phone_timeout.txt
+      path: simulated-phone_timeout.txt
       content: |
         wait 20
         do call: phone_timeout
@@ -111,7 +111,7 @@ scenarios:
 - name: simulated-phone_waiting_banner waits and expires before continuing
   steps:
   - fixture:
-      file: simulated-phone_waiting_banner.txt
+      path: simulated-phone_waiting_banner.txt
       content: |
         wait 20
         do call: phone_waiting_banner
@@ -131,7 +131,7 @@ scenarios:
   tags: [graphics]
   steps:
   - fixture:
-      file: displayed-phone_timeout.txt
+      path: displayed-phone_timeout.txt
       content: |
         wait 20
         do call: phone_timeout
@@ -151,7 +151,7 @@ scenarios:
   tags: [graphics]
   steps:
   - fixture:
-      file: displayed-phone_waiting_banner.txt
+      path: displayed-phone_waiting_banner.txt
       content: |
         wait 20
         do call: phone_waiting_banner
@@ -170,7 +170,7 @@ scenarios:
 - name: page-timeout stores the outcome before continuing
   steps:
   - fixture:
-      file: page-timeout.txt
+      path: page-timeout.txt
       content: |
         wait 20
         do call: phone_page
@@ -189,7 +189,7 @@ scenarios:
 - name: banner-open stores the outcome before continuing
   steps:
   - fixture:
-      file: banner-open.txt
+      path: banner-open.txt
       content: |
         wait 20
         do call: phone_waiting_banner
@@ -210,7 +210,7 @@ scenarios:
 - name: banner-dismiss stores the outcome before continuing
   steps:
   - fixture:
-      file: banner-dismiss.txt
+      path: banner-dismiss.txt
       content: |
         wait 20
         do call: phone_waiting_banner
@@ -231,14 +231,14 @@ scenarios:
 - name: authored phone history validates without free input or new save state
   steps:
   - fixture:
-      file: authored-phone/game.yaml
+      path: authored-phone/game.yaml
       content: |
         schema_version: 11
         id: authored-phone
         title: Authored phone
         start: {location: studio, event: conversation}
   - fixture:
-      file: authored-phone/data/story.yaml
+      path: authored-phone/data/story.yaml
       content: |
         locations:
           studio: {name: Studio}
@@ -260,7 +260,7 @@ scenarios:
 - name: authored replies require send and preserve indices after a hidden reply
   steps:
   - fixture:
-      file: authored-reply.txt
+      path: authored-reply.txt
       content: |
         wait 20
         do set: {flag.contact_unlocked: true}
@@ -298,7 +298,7 @@ scenarios:
   tags: [graphics]
   steps:
   - fixture:
-      file: authored-home.txt
+      path: authored-home.txt
       content: |
         wait 20
         do set: {flag.contact_unlocked: true}

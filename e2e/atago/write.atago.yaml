@@ -6,8 +6,8 @@ scenarios:
   steps:
   - run: {command: 'gozen new "game with spaces" --id trial-paths'}
   - assert: {exit_code: 0}
-  - fixture: {file: 'game with spaces/trial.yaml', content: 'unknown_setting: true'}
-  - fixture: {file: 'settings/trial.yaml', content: 'assume: {}'}
+  - fixture: {path: 'game with spaces/trial.yaml', content: 'unknown_setting: true'}
+  - fixture: {path: 'settings/trial.yaml', content: 'assume: {}'}
   - run: {command: 'gozen trial "game with spaces" --dry-run'}
   - assert:
       exit_code: 1
@@ -21,7 +21,7 @@ scenarios:
   - run: {command: 'gozen check --only structure "trial output"'}
   - assert: {exit_code: 0, stderr: {equals: ''}}
   - assert:
-      file: {path: 'game with spaces/trial.yaml', equals: 'unknown_setting: true'}
+      file: {path: 'game with spaces/trial.yaml', equals_bytes: 'unknown_setting: true'}
 - name: trial dry run writes nothing including an explicitly named list
   steps:
   - run:
@@ -35,7 +35,7 @@ scenarios:
 - name: trial reloads and existing output stays intact
   steps:
   - fixture:
-      file: expected.png
+      path: expected.png
       from: fixtures/game/assets/mote.png
   - run:
       command: gozen trial "${specdir}/fixtures/game" --out "trial output 日本語" --list trial-list.txt
@@ -63,7 +63,7 @@ scenarios:
       stderr:
         equals: ''
   - fixture:
-      file: trial output 日本語/sentinel.txt
+      path: trial output 日本語/sentinel.txt
       content: 'keep
 
         '
@@ -80,17 +80,17 @@ scenarios:
   - assert:
       file:
         path: trial output 日本語/sentinel.txt
-        equals: 'keep
+        equals_bytes: 'keep
 
           '
 - name: release checks approvals and produces reloadable output
   steps:
   - fixture:
-      file: overlay/approvals.json
+      path: overlay/approvals.json
       content: '[{"file": "mote.png", "source": "dd6fc1bb744b21e9181f1c61ad9c68c613247523a23223c7ac3bdc69cd849f5f", "required":
         false, "approved": true}]'
   - fixture:
-      file: inspect.jsonl
+      path: inspect.jsonl
       content: '{"file": "mote.png", "source": "dd6fc1bb744b21e9181f1c61ad9c68c613247523a23223c7ac3bdc69cd849f5f", "required":
         false, "approved": true}
 
@@ -159,12 +159,12 @@ scenarios:
 - name: memos generate an escaped HTML report and thumbnail
   steps:
   - fixture:
-      file: notes/2026-01-01/001.json
+      path: notes/2026-01-01/001.json
       content: '{"kind":"note","label":"Note","text":"<marker>","image":"001.png"}
 
         '
   - fixture:
-      file: notes/2026-01-01/001.png
+      path: notes/2026-01-01/001.png
       from: fixtures/game/assets/mote.png
   - run:
       command: gozen notes notes --out "note output"

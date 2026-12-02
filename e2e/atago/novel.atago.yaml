@@ -5,10 +5,10 @@ scenarios:
 - name: the novel words at schema_version 3 ask for version 4
   steps:
   - fixture:
-      file: old/game.yaml
+      path: old/game.yaml
       content: "schema_version: 3\nid: old\nstart: {location: room, party: [reader]}\nui: {message: novel, rollback: 4}\n"
   - fixture:
-      file: old/data/world.yaml
+      path: old/data/world.yaml
       content: |
         classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}
         actors: {reader: {class: walker}}
@@ -23,10 +23,10 @@ scenarios:
 - name: version 4 takes the novel words
   steps:
   - fixture:
-      file: new/game.yaml
+      path: new/game.yaml
       content: "schema_version: 4\nid: new\nstart: {location: room, party: [reader]}\nui: {message: novel, rollback: 4}\n"
   - fixture:
-      file: new/data/world.yaml
+      path: new/data/world.yaml
       content: |
         classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}
         actors: {reader: {class: walker}}
@@ -39,7 +39,7 @@ scenarios:
 - name: trace shows the lines not read and what skipping did
   steps:
   - fixture:
-      file: run.jsonl
+      path: run.jsonl
       content: |
         {"t":"start","tick":0,"language":"en","game":"Novel","seed":1}
         {"t":"say","tick":10,"text":"The lamps are lit.","read":true}
@@ -72,7 +72,7 @@ scenarios:
 - name: trace shows rolling back and loading in the middle of an event
   steps:
   - fixture:
-      file: run.jsonl
+      path: run.jsonl
       content: |
         {"t":"start","tick":0,"language":"en","game":"Novel","seed":1}
         {"t":"rollback","tick":30,"from":4,"to":3,"event":"story"}
@@ -95,10 +95,10 @@ scenarios:
 - name: a save of a newer format is refused and one of version 1 is still read
   steps:
   - fixture:
-      file: v99.json
+      path: v99.json
       content: '{"format_version":99,"game_id":"cli-expedition","data_version":0,"state":{"actors":{"scout":{"id":"scout","level":1}},"party":["scout"],"location":"camp"}}'
   - fixture:
-      file: v1.json
+      path: v1.json
       content: '{"format_version":1,"game_id":"cli-expedition","data_version":0,"state":{"actors":{"scout":{"id":"scout","level":1}},"party":["scout"],"location":"camp"}}'
   - run:
       command: gozen sim battle "${specdir}/fixtures/game" --troop lesson -n 2 --state v99.json
@@ -115,7 +115,7 @@ scenarios:
 - name: save format 2 remains readable
   steps:
   - fixture:
-      file: state.json
+      path: state.json
       content: '{"format_version":2,"game_id":"cli-expedition","data_version":0,"state":{"actors":{"scout":{"id":"scout","level":1}},"party":["scout"],"location":"camp"}}'
   - run:
       command: gozen sim battle "${specdir}/fixtures/game" --troop lesson -n 2 --state state.json
@@ -125,7 +125,7 @@ scenarios:
 - name: save format 3 remains readable
   steps:
   - fixture:
-      file: state.json
+      path: state.json
       content: '{"format_version":3,"game_id":"cli-expedition","data_version":0,"state":{"actors":{"scout":{"id":"scout","level":1}},"party":["scout"],"location":"camp"}}'
   - run:
       command: gozen sim battle "${specdir}/fixtures/game" --troop lesson -n 2 --state state.json
@@ -135,13 +135,13 @@ scenarios:
 - name: check reports the words of staging with their codes
   steps:
   - fixture:
-      file: staged/game.yaml
+      path: staged/game.yaml
       content: "schema_version: 4\nid: staged\nstart: {location: room, party: [reader]}\nui: {message: novel}\n"
   - fixture:
-      file: staged/assets/fig.png
+      path: staged/assets/fig.png
       content: "a file"
   - fixture:
-      file: staged/data/world.yaml
+      path: staged/data/world.yaml
       content: |
         classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}
         actors: {reader: {class: walker}}
@@ -169,10 +169,10 @@ scenarios:
 - name: the words of staging at schema_version 3 ask for version 4
   steps:
   - fixture:
-      file: old3/game.yaml
+      path: old3/game.yaml
       content: "schema_version: 3\nid: old3\nstart: {location: room, party: [reader]}\n"
   - fixture:
-      file: old3/data/world.yaml
+      path: old3/data/world.yaml
       content: |
         classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}
         actors: {reader: {class: walker}}
@@ -188,10 +188,10 @@ scenarios:
 - name: check reports weather and tone out of their words and ranges
   steps:
   - fixture:
-      file: look/game.yaml
+      path: look/game.yaml
       content: "schema_version: 12\nid: look\nstart: {location: room, party: [reader]}\n"
   - fixture:
-      file: look/data/world.yaml
+      path: look/data/world.yaml
       content: |
         classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}
         actors: {reader: {class: walker}}
@@ -222,10 +222,10 @@ scenarios:
 - name: weather and tone at schema_version 11 ask for version 12
   steps:
   - fixture:
-      file: old11/game.yaml
+      path: old11/game.yaml
       content: "schema_version: 11\nid: old11\nstart: {location: room, party: [reader]}\n"
   - fixture:
-      file: old11/data/world.yaml
+      path: old11/data/world.yaml
       content: |
         classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}
         actors: {reader: {class: walker}}
@@ -241,10 +241,10 @@ scenarios:
 - name: check lists every text not translated in json and lays out each language
   steps:
   - fixture:
-      file: tongues/game.yaml
+      path: tongues/game.yaml
       content: "schema_version: 4\nid: tongues\nstart: {location: room, party: [reader]}\nwritten_in: en\nlanguages: [en, ja]\n"
   - fixture:
-      file: tongues/data/world.yaml
+      path: tongues/data/world.yaml
       content: |
         classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}
         actors: {reader: {class: walker}}
@@ -256,7 +256,7 @@ scenarios:
               - say: Hi.
               - choice: [{label: Stay}]
   - fixture:
-      file: tongues/lang/ja.yaml
+      path: tongues/lang/ja.yaml
       content: "text:\n  Hi.: and the long road goes on and the long road goes on and the long road goes on and the long road goes on and the long road goes on and the long road goes on and the long road goes on and the long road goes on and the long road goes on and the long road goes on and the long road goes on and the long road goes on and the long road goes on and the long road goes on and the long road goes on and the long road goes on and the long road goes on and the long road goes on and the long road goes on and the long road goes on\n  Room: Room\n"
   - run:
       command: gozen check --format json --only structure tongues
@@ -274,10 +274,10 @@ scenarios:
 - name: the language words at schema_version 3 ask for version 4
   steps:
   - fixture:
-      file: old5/game.yaml
+      path: old5/game.yaml
       content: "schema_version: 3\nid: old5\nstart: {location: room, party: [reader]}\nlanguages: [en, ja]\n"
   - fixture:
-      file: old5/data/world.yaml
+      path: old5/data/world.yaml
       content: |
         classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}
         actors: {reader: {class: walker}}
@@ -297,10 +297,10 @@ scenarios:
 - name: gozen book shows the flow of the events
   steps:
   - fixture:
-      file: flow/game.yaml
+      path: flow/game.yaml
       content: "schema_version: 4\nid: flow\nstart: {location: room, party: [reader]}\n"
   - fixture:
-      file: flow/data/world.yaml
+      path: flow/data/world.yaml
       content: |
         classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}
         actors: {reader: {class: walker}}
@@ -332,7 +332,7 @@ scenarios:
 - name: trace shows the jumps and edits of the development panel
   steps:
   - fixture:
-      file: run.jsonl
+      path: run.jsonl
       content: |
         {"t":"start","tick":0,"language":"en","game":"Novel","seed":1}
         {"t":"dev_set","tick":10,"do":"- set: {flag.met: true}"}
@@ -347,7 +347,7 @@ scenarios:
 - name: more slots, a quick slot, endings and ruby are checked
   steps:
   - fixture:
-      file: kept/game.yaml
+      path: kept/game.yaml
       content: |
         schema_version: 11
         id: kept
@@ -359,7 +359,7 @@ scenarios:
           endings:
             - {id: home, title: Home, flag: end_home, hint: Go home.}
   - fixture:
-      file: kept/data/world.yaml
+      path: kept/data/world.yaml
       content: |
         classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}
         actors: {reader: {class: walker}}
@@ -379,7 +379,7 @@ scenarios:
       stderr:
         not_contains: 'flag.end_home is set but nothing reads it'
   - fixture:
-      file: quick.txt
+      path: quick.txt
       content: "wait 30\npress quick_save\nwait 10\nquit\n"
   - run:
       command: gozen sim script kept --event talk --script quick.txt --save-dir saves
@@ -389,7 +389,7 @@ scenarios:
 - name: an ending nothing reaches and too many slots are refused
   steps:
   - fixture:
-      file: bad/game.yaml
+      path: bad/game.yaml
       content: |
         schema_version: 11
         id: bad
@@ -400,7 +400,7 @@ scenarios:
             - {id: lost, title: Lost}
             - {id: lost, title: Lost again, flag: lost}
   - fixture:
-      file: bad/data/world.yaml
+      path: bad/data/world.yaml
       content: |
         classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}
         actors: {reader: {class: walker}}

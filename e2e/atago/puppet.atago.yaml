@@ -78,13 +78,13 @@ scenarios:
 - name: puppet reports a picture outside the base
   steps:
   - fixture:
-      file: bad/base.png
+      path: bad/base.png
       from: fixtures/puppet/base.png
   - fixture:
-      file: bad/mouth.png
+      path: bad/mouth.png
       from: fixtures/puppet/mouth.png
   - fixture:
-      file: bad/puppet.yaml
+      path: bad/puppet.yaml
       content: |
         base: base.png
         mouth:
