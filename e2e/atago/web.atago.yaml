@@ -23,7 +23,7 @@ scenarios:
   - run: {command: 'gozen new game --id browser-roundtrip'}
   - assert: {exit_code: 0}
   - fixture:
-      file: game/game.yaml
+      path: game/game.yaml
       content: |
         schema_version: 4
         id: browser-roundtrip
@@ -32,10 +32,10 @@ scenarios:
         screen: {width: 960, height: 540}
         start: {location: village, party: [hero], event: opening}
   - fixture:
-      file: 'game/assets/space #%.png'
+      path: 'game/assets/space #%.png'
       from: fixtures/game/assets/mote.png
   - fixture:
-      file: game/data/world.yaml
+      path: game/data/world.yaml
       content: |
         locations:
           village: {name: Village, safe: true, background: 'space #%.png'}
@@ -195,20 +195,20 @@ scenarios:
     ready: {file: address, store: origin, timeout: 5s}
   steps:
   - fixture:
-      file: game/game.yaml
+      path: game/game.yaml
       content: "schema_version: 9\nid: stream-voices\ntitle: Voices\nlanguage: en\nstart: {location: booth, gold: 100}\nstreams: data/streams.yaml\nreactions: {host: talk.yaml}\n"
   - fixture:
-      file: game/data/world.yaml
+      path: game/data/world.yaml
       content: "actors: {host: {name: Host, puppet: p/puppet.yaml}}\nlocations: {booth: {name: Booth, stream: lobby}}\n"
   - fixture:
-      file: game/data/streams.yaml
+      path: game/data/streams.yaml
       content: "voices: voice\ntiming: {say: 2, per_char: 0.1, chat: 2, ask: 10}\ntips: [10]\ncrowd: {names: [leaf], lines: [Hi], tip_lines: [Here], rate: 0.5}\nchannels: [{id: host, actor: host, room: room.png, frame: {cx: 32, top: 0, bottom: 96}, episodes: [streams/one.yaml]}]\n"
   # the reply to a tip has a field, so no recorded voice: it is read by speech synthesis
-  - fixture: {file: game/assets/talk.yaml, content: "people:\n  - id: host\n    rules:\n      - {id: tip, kind: tip, say: [\"Thanks, {from}!\"]}\n"}
-  - fixture: {file: game/assets/p/puppet.yaml, content: "base: base.png\nface: normal\nfaces: {normal: {}}\n"}
-  - fixture: {file: game/assets/p/base.png, from: fixtures/puppet/base.png}
-  - fixture: {file: game/assets/room.png, from: fixtures/game/assets/mote.png}
-  - fixture: {file: tone.ogg, from: fixtures/game/assets/tone.ogg}
+  - fixture: {path: game/assets/talk.yaml, content: "people:\n  - id: host\n    rules:\n      - {id: tip, kind: tip, say: [\"Thanks, {from}!\"]}\n"}
+  - fixture: {path: game/assets/p/puppet.yaml, content: "base: base.png\nface: normal\nfaces: {normal: {}}\n"}
+  - fixture: {path: game/assets/p/base.png, from: fixtures/puppet/base.png}
+  - fixture: {path: game/assets/room.png, from: fixtures/game/assets/mote.png}
+  - fixture: {path: tone.ogg, from: fixtures/game/assets/tone.ogg}
   # an episode of 40 lines, "Line 1." to "Line 40.", each with its voice (the first 16 hex
   # digits of the SHA-1 of the line)
   - run:
@@ -335,22 +335,22 @@ scenarios:
     ready: {file: address, store: origin, timeout: 5s}
   steps:
   - fixture:
-      file: game/game.yaml
+      path: game/game.yaml
       content: "schema_version: 9\nid: stream-speech\ntitle: Speech\nlanguage: en\nstart: {location: booth, gold: 100}\nstreams: data/streams.yaml\nreactions: {host: talk.yaml}\n"
   - fixture:
-      file: game/data/world.yaml
+      path: game/data/world.yaml
       content: "actors: {host: {name: Host, puppet: p/puppet.yaml}}\nlocations: {booth: {name: Booth, stream: lobby}}\n"
   # a voices folder, so the lines are read aloud from the start, but no voice of these lines:
   # each is read by speech synthesis, one after another
   - fixture:
-      file: game/data/streams.yaml
+      path: game/data/streams.yaml
       content: "voices: voice\ntiming: {say: 1, per_char: 0, chat: 1, ask: 10}\ntips: [10]\ncrowd: {names: [leaf], lines: [Hi], tip_lines: [Here], rate: 0.1}\nchannels: [{id: host, actor: host, room: room.png, frame: {cx: 32, top: 0, bottom: 96}, episodes: [streams/one.yaml]}]\n"
-  - fixture: {file: game/streams/one.yaml, content: "title: Talk\nparts: [[{say: One.}, {say: Two.}, {say: Three.}, {say: Four.}, {say: Five.}, {say: Six.}, {say: Seven.}, {say: Eight.}]]\n"}
-  - fixture: {file: game/assets/talk.yaml, content: "people:\n  - id: host\n    rules:\n      - {id: tip, kind: tip, say: [\"Thanks, {from}!\"]}\n"}
-  - fixture: {file: game/assets/voice/host/0000000000000000.ogg, from: fixtures/game/assets/tone.ogg}
-  - fixture: {file: game/assets/p/puppet.yaml, content: "base: base.png\nface: normal\nfaces: {normal: {}}\n"}
-  - fixture: {file: game/assets/p/base.png, from: fixtures/puppet/base.png}
-  - fixture: {file: game/assets/room.png, from: fixtures/game/assets/mote.png}
+  - fixture: {path: game/streams/one.yaml, content: "title: Talk\nparts: [[{say: One.}, {say: Two.}, {say: Three.}, {say: Four.}, {say: Five.}, {say: Six.}, {say: Seven.}, {say: Eight.}]]\n"}
+  - fixture: {path: game/assets/talk.yaml, content: "people:\n  - id: host\n    rules:\n      - {id: tip, kind: tip, say: [\"Thanks, {from}!\"]}\n"}
+  - fixture: {path: game/assets/voice/host/0000000000000000.ogg, from: fixtures/game/assets/tone.ogg}
+  - fixture: {path: game/assets/p/puppet.yaml, content: "base: base.png\nface: normal\nfaces: {normal: {}}\n"}
+  - fixture: {path: game/assets/p/base.png, from: fixtures/puppet/base.png}
+  - fixture: {path: game/assets/room.png, from: fixtures/game/assets/mote.png}
   - run:
       command: 'gozen export game --target web --out site/games/speech --runtime "${env:GOZEN_WEB_RUNTIME}" --format jsonl'
   - assert:
@@ -422,19 +422,19 @@ scenarios:
   steps:
   # written in Japanese, offering Japanese and English
   - fixture:
-      file: game/game.yaml
+      path: game/game.yaml
       content: "schema_version: 9\nid: stream-first-language\ntitle: First\nlanguage: ja\nlanguages: [ja, en]\nstart: {location: booth, gold: 100}\nstreams: data/streams.yaml\n"
-  - fixture: {file: game/lang/en.yaml, content: "text:\n  ブース: Booth\n"}
+  - fixture: {path: game/lang/en.yaml, content: "text:\n  ブース: Booth\n"}
   - fixture:
-      file: game/data/world.yaml
+      path: game/data/world.yaml
       content: "actors: {host: {name: Host, puppet: p/puppet.yaml}}\nlocations: {booth: {name: ブース, stream: lobby}}\n"
   - fixture:
-      file: game/data/streams.yaml
+      path: game/data/streams.yaml
       content: "timing: {say: 1, per_char: 0, chat: 1, ask: 10}\ntips: [10]\ncrowd: {names: [leaf], lines: [Hi], tip_lines: [Here], rate: 0.1}\nchannels: [{id: host, actor: host, room: room.png, frame: {cx: 32, top: 0, bottom: 96}, episodes: [streams/one.yaml]}]\n"
-  - fixture: {file: game/streams/one.yaml, content: "title: Talk\nparts: [[{say: One.}, {say: Two.}]]\n"}
-  - fixture: {file: game/assets/p/puppet.yaml, content: "base: base.png\nface: normal\nfaces: {normal: {}}\n"}
-  - fixture: {file: game/assets/p/base.png, from: fixtures/puppet/base.png}
-  - fixture: {file: game/assets/room.png, from: fixtures/game/assets/mote.png}
+  - fixture: {path: game/streams/one.yaml, content: "title: Talk\nparts: [[{say: One.}, {say: Two.}]]\n"}
+  - fixture: {path: game/assets/p/puppet.yaml, content: "base: base.png\nface: normal\nfaces: {normal: {}}\n"}
+  - fixture: {path: game/assets/p/base.png, from: fixtures/puppet/base.png}
+  - fixture: {path: game/assets/room.png, from: fixtures/game/assets/mote.png}
   - run:
       command: 'gozen export game --target web --out site/games/first --runtime "${env:GOZEN_WEB_RUNTIME}" --format jsonl'
   - assert:
@@ -516,19 +516,19 @@ scenarios:
     ready: {file: address, store: origin, timeout: 5s}
   steps:
   - fixture:
-      file: game/game.yaml
+      path: game/game.yaml
       content: "schema_version: 9\nid: stream-late\ntitle: Late\nlanguage: en\nstart: {location: booth}\nstreams: data/streams.yaml\n"
   - fixture:
-      file: game/data/world.yaml
+      path: game/data/world.yaml
       content: "actors: {host: {name: Host, puppet: p/puppet.yaml}}\nlocations: {booth: {name: Booth, stream: lobby}}\n"
   - fixture:
-      file: game/data/streams.yaml
+      path: game/data/streams.yaml
       content: "voices: voice\ntiming: {say: 2, per_char: 0.1, chat: 2, ask: 10}\ntips: [10]\ncrowd: {names: [leaf], lines: [Hi], tip_lines: [Here], rate: 0.5}\nchannels: [{id: host, actor: host, room: room.png, frame: {cx: 32, top: 0, bottom: 96}, episodes: [streams/one.yaml]}]\n"
-  - fixture: {file: game/streams/one.yaml, content: "title: Listen\nparts: [[{say: 'Hello, listener.'}, {chat: [leaf, Hi there]}]]\n"}
-  - fixture: {file: game/assets/p/puppet.yaml, content: "base: base.png\nface: normal\nfaces: {normal: {}}\n"}
-  - fixture: {file: game/assets/p/base.png, from: fixtures/puppet/base.png}
-  - fixture: {file: game/assets/room.png, from: fixtures/game/assets/mote.png}
-  - fixture: {file: game/assets/voice/host/4710afdb1942b927.ogg, from: fixtures/game/assets/tone.ogg}
+  - fixture: {path: game/streams/one.yaml, content: "title: Listen\nparts: [[{say: 'Hello, listener.'}, {chat: [leaf, Hi there]}]]\n"}
+  - fixture: {path: game/assets/p/puppet.yaml, content: "base: base.png\nface: normal\nfaces: {normal: {}}\n"}
+  - fixture: {path: game/assets/p/base.png, from: fixtures/puppet/base.png}
+  - fixture: {path: game/assets/room.png, from: fixtures/game/assets/mote.png}
+  - fixture: {path: game/assets/voice/host/4710afdb1942b927.ogg, from: fixtures/game/assets/tone.ogg}
   # a second of silence, which the export gzips: still a sound, fetched after the game starts
   - run:
       command: >-
@@ -567,7 +567,7 @@ scenarios:
       - wait_visible: &stated 'body[data-state]'
       - eval: &state "document.body.dataset.state"
   - assert: {value: {json: {path: '$', equals: started}}}
-  - fixture: {file: release, content: "now\n"}
+  - fixture: {path: release, content: "now\n"}
   - cdp:
       runner: browser
       actions:
@@ -1022,7 +1022,7 @@ scenarios:
   - run: {command: 'gozen new game --id home-screen'}
   - assert: {exit_code: 0}
   - fixture:
-      file: game/game.yaml
+      path: game/game.yaml
       content: |
         schema_version: 9
         id: home-screen
@@ -1032,7 +1032,7 @@ scenarios:
         start: {location: village, party: [hero]}
         web: {icon: icon.png}
   - fixture:
-      file: game/assets/icon.png
+      path: game/assets/icon.png
       from: fixtures/game/assets/icon.png
   - run:
       command: 'gozen export game --target web --out site --runtime "${env:GOZEN_WEB_RUNTIME}"'
@@ -1160,7 +1160,7 @@ scenarios:
   - run: {command: 'gozen new game --id offline-page'}
   - assert: {exit_code: 0}
   - fixture:
-      file: game/game.yaml
+      path: game/game.yaml
       content: |
         schema_version: 4
         id: offline-page
@@ -1169,10 +1169,10 @@ scenarios:
         screen: {width: 960, height: 540}
         start: {location: village, party: [hero]}
   - fixture:
-      file: 'game/assets/space #%.png'
+      path: 'game/assets/space #%.png'
       from: fixtures/game/assets/mote.png
   - fixture:
-      file: game/data/world.yaml
+      path: game/data/world.yaml
       content: |
         locations:
           village: {name: Village, safe: true, background: 'space #%.png'}

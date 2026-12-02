@@ -106,7 +106,7 @@ jobs:
 
       - uses: nao1215/setup-atago@e573acee4be10bbfc6089f3319cb406918d566fa # v0.1.6
         with:
-          version: v0.26.1
+          version: v0.31.0
 
       - name: Install go-licenses
         run: go install github.com/google/go-licenses/v2@v2.0.1
@@ -178,7 +178,7 @@ jobs:
 
       - uses: nao1215/setup-atago@e573acee4be10bbfc6089f3319cb406918d566fa # v0.1.6
         with:
-          version: v0.26.1
+          version: v0.31.0
 
       # Ubuntu packages come from a cache keyed by the runner image when it has them
       # (scripts/ci_apt_install.sh); main saves what it downloaded.
@@ -235,7 +235,7 @@ jobs:
 
       - uses: nao1215/setup-atago@e573acee4be10bbfc6089f3319cb406918d566fa # v0.1.6
         with:
-          version: v0.26.1
+          version: v0.31.0
 
       - name: Smoke-test the macOS artifacts
         if: runner.os == 'macOS'

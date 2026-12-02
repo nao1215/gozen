@@ -91,7 +91,7 @@ scenarios:
 - name: capture rejects an unknown selected job before creating output
   steps:
   - fixture:
-      file: jobs.yaml
+      path: jobs.yaml
       content: 'shots: [{id: camp, start: camp}]'
   - run:
       command: gozen capture "${specdir}/fixtures/game" --config jobs.yaml --out output --only missing --format json

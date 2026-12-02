@@ -76,7 +76,7 @@ scenarios:
 - name: gozen mosaic inference missing prerequisites writes no output
   steps:
   - fixture:
-      file: game/assets/pattern.png
+      path: game/assets/pattern.png
       from: ../../docs/examples/production/pattern.png
   - run:
       command: gozen mosaic auto --fix '' --tags '' --shape box --passes default --manual '' --out processed game pattern.png
@@ -88,13 +88,13 @@ scenarios:
 - name: gozen mosaic workflow preserves input and read-only operations write nothing
   steps:
   - fixture:
-      file: game/assets/pattern.png
+      path: game/assets/pattern.png
       from: ../../docs/examples/production/pattern.png
   - fixture:
-      file: original.png
+      path: original.png
       from: ../../docs/examples/production/pattern.png
   - fixture:
-      file: edits.yaml
+      path: edits.yaml
       content: 'pattern.png: {skip: true, block: 4, add: [[1, 1, 7, 7], [14, 10, 8, 9]]}'
   - run:
       command: gozen mosaic auto --fix '' --tags '' --shape box --passes default --manual edits.yaml --out processed game pattern.png
@@ -135,10 +135,10 @@ scenarios:
 - name: gozen mosaic hand edits add, show, view, drop and mark one image without a model
   steps:
   - fixture:
-      file: game/assets/pattern.png
+      path: game/assets/pattern.png
       from: ../../docs/examples/production/pattern.png
   - fixture:
-      file: original.png
+      path: original.png
       from: ../../docs/examples/production/pattern.png
   - run:
       command: gozen mosaic skip --fix '' --tags '' --shape box --passes default --manual edits.yaml --out processed game pattern.png
@@ -203,7 +203,7 @@ scenarios:
 - name: gozen mosaic rejects empty regions without changing the fix file
   steps:
   - fixture:
-      file: game/assets/pattern.png
+      path: game/assets/pattern.png
       from: ../../docs/examples/production/pattern.png
   - run:
       command: gozen mosaic add --fix '' --tags '' --shape box --passes default --manual edits.yaml --out processed --rect 80,80,4,4 game pattern.png
@@ -303,7 +303,7 @@ scenarios:
   - {format: jsonl}
   steps:
   - fixture:
-      file: game/assets/pattern.png
+      path: game/assets/pattern.png
       from: ../../docs/examples/production/pattern.png
   - run:
       command: gozen mosaic skip game pattern.png --manual edits.yaml --out processed --fix '' --tags '' --shape box --passes default --format ${format}

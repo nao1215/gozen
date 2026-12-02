@@ -11,7 +11,7 @@ scenarios:
       stderr:
         equals: ''
   - fixture:
-      file: play.txt
+      path: play.txt
       content: 'gap 1
 
         wait 10
@@ -75,7 +75,7 @@ scenarios:
   - graphics
   steps:
   - fixture:
-      file: screens.txt
+      path: screens.txt
       content: 'gap 1
 
         wait 10
@@ -166,7 +166,7 @@ scenarios:
   - graphics
   steps:
   - fixture:
-      file: screens.txt
+      path: screens.txt
       content: 'gap 1
 
         wait 10
@@ -257,7 +257,7 @@ scenarios:
   - graphics
   steps:
   - fixture:
-      file: screens.txt
+      path: screens.txt
       content: 'gap 1
 
         wait 10
@@ -347,7 +347,7 @@ scenarios:
 - name: numeric planning inputs report source locations and fail check
   steps:
   - fixture:
-      file: numeric/game.yaml
+      path: numeric/game.yaml
       content: |
         schema_version: 10
         id: numeric-workshop
@@ -357,7 +357,7 @@ scenarios:
           activities: {clay: {effort: 2, observation: 'nil'}}
           ledgers: {hours: {retain: 2}}
   - fixture:
-      file: numeric/data/world.yaml
+      path: numeric/data/world.yaml
       content: |
         locations: {room: {name: Workshop}}
         events:
@@ -378,9 +378,9 @@ scenarios:
         - {path: '$.data[?(@.file == "game.yaml")].message', equals: "planning value requires a number; use a numeric expression or an explicit conversion such as int(value)"}
 - name: a call's self backdrop needs a self that is not an entity and a file
   steps:
-  - fixture: {file: backdrop/assets/me.png, from: fixtures/call/hair.png}
+  - fixture: {path: backdrop/assets/me.png, from: fixtures/call/hair.png}
   - fixture:
-      file: backdrop/game.yaml
+      path: backdrop/game.yaml
       content: |
         schema_version: 11
         id: self-backdrop
@@ -393,7 +393,7 @@ scenarios:
           entity_self: {title: Call, kind: ensemble, view: {chat: {}, call: {self: potter, self_backdrop: me.png}}}
           no_self: {title: Call, kind: ensemble, view: {chat: {}, call: {self_backdrop: me.png}}}
   - fixture:
-      file: backdrop/data/world.yaml
+      path: backdrop/data/world.yaml
       content: |
         locations: {room: {name: Workshop}}
   - run:
@@ -409,7 +409,7 @@ scenarios:
 - name: rule argument typos fail check before execution
   steps:
   - fixture:
-      file: arguments/game.yaml
+      path: arguments/game.yaml
       content: |
         schema_version: 10
         id: workshop-arguments
@@ -423,7 +423,7 @@ scenarios:
               do:
               - {op: progress, activity: clay, value: 'arg.amonut'}
   - fixture:
-      file: arguments/data/world.yaml
+      path: arguments/data/world.yaml
       content: |
         locations: {room: {name: Workshop}}
   - run:
@@ -444,7 +444,7 @@ scenarios:
       stderr:
         equals: ''
   - fixture:
-      file: arguments.txt
+      path: arguments.txt
       content: |
         gap 1
         wait 10
@@ -469,7 +469,7 @@ scenarios:
 - name: typed screen arguments survive confirmation cancellation and nested close
   steps:
   - fixture:
-      file: screens.txt
+      path: screens.txt
       content: |
         gap 1
         wait 10
@@ -519,7 +519,7 @@ scenarios:
 - name: corrupted saved randomness is rejected before simulation
   steps:
   - fixture:
-      file: damaged-random.json
+      path: damaged-random.json
       content: '{"format_version":3,"game_id":"cli-expedition","data_version":0,"rand":"YnJva2Vu","state":{"actors":{"scout":{"id":"scout","level":1}},"party":["scout"],"location":"camp"}}'
   - run:
       command: gozen sim battle "${specdir}/fixtures/game" --troop lesson -n 2 --state damaged-random.json
@@ -533,7 +533,7 @@ scenarios:
 - name: one candidate screen assigns two activity arguments
   steps:
   - fixture:
-      file: targets.txt
+      path: targets.txt
       content: |
         gap 1
         wait 10
@@ -590,7 +590,7 @@ scenarios:
 - name: plain screen saves resume confirmation and the caller in another process
   steps:
   - fixture:
-      file: save-screen.txt
+      path: save-screen.txt
       content: |
         gap 4
         wait 30
@@ -619,7 +619,7 @@ scenarios:
         path: saves/save2.json
         json: {path: $.cursor.event, equals: stock_demo}
   - fixture:
-      file: resume-screen.txt
+      path: resume-screen.txt
       content: |
         gap 4
         wait 20
@@ -664,7 +664,7 @@ scenarios:
 - name: calendar dates reuse one typed detail screen
   steps:
   - fixture:
-      file: calendar-args.txt
+      path: calendar-args.txt
       content: |
         gap 4
         wait 10
@@ -693,7 +693,7 @@ scenarios:
 - name: timeline lanes reuse one candidate screen
   steps:
   - fixture:
-      file: lane-args.txt
+      path: lane-args.txt
       content: |
         gap 4
         wait 10
@@ -733,7 +733,7 @@ scenarios:
 - name: shared event body retains different participants across a choice
   steps:
   - fixture:
-      file: inspection.txt
+      path: inspection.txt
       content: |
         gap 1
         wait 10
@@ -752,7 +752,7 @@ scenarios:
 - name: shared calculation accepts computed and empty budgets
   steps:
   - fixture:
-      file: progress.txt
+      path: progress.txt
       content: |
         gap 1
         wait 10
@@ -771,7 +771,7 @@ scenarios:
 - name: shared ordered shifts preserve unavailable and sequential participants
   steps:
   - fixture:
-      file: shifts.txt
+      path: shifts.txt
       content: |
         gap 1
         wait 10
@@ -790,7 +790,7 @@ scenarios:
 - name: shared adjustments preserve completed and unstarted tasks
   steps:
   - fixture:
-      file: adjustment.txt
+      path: adjustment.txt
       content: |
         gap 1
         wait 10
@@ -809,7 +809,7 @@ scenarios:
 - name: shared priority selection keeps the first tie and accepts a higher score
   steps:
   - fixture:
-      file: priority.txt
+      path: priority.txt
       content: |
         gap 1
         wait 10
@@ -828,7 +828,7 @@ scenarios:
 - name: calendar expressions count inclusive workdays and signed date differences
   steps:
   - fixture:
-      file: calendar.txt
+      path: calendar.txt
       content: |
         gap 1
         wait 10
@@ -847,7 +847,7 @@ scenarios:
 - name: shared random ranking draws only for eligible residents
   steps:
   - fixture:
-      file: lottery.txt
+      path: lottery.txt
       content: |
         gap 1
         wait 10
@@ -866,7 +866,7 @@ scenarios:
 - name: indexed counters share one body and preserve separate saved names
   steps:
   - fixture:
-      file: counters.txt
+      path: counters.txt
       content: |
         gap 1
         wait 10
@@ -885,7 +885,7 @@ scenarios:
 - name: keyed thresholds retain acknowledgements until severity increases
   steps:
   - fixture:
-      file: threshold.txt
+      path: threshold.txt
       content: |
         gap 1
         wait 10
@@ -904,7 +904,7 @@ scenarios:
 - name: shared release preserves completed work and another residents assignments
   steps:
   - fixture:
-      file: release.txt
+      path: release.txt
       content: |
         gap 1
         wait 10
@@ -923,7 +923,7 @@ scenarios:
 - name: sampled totals exclude later work and cancelled activities
   steps:
   - fixture:
-      file: evidence.txt
+      path: evidence.txt
       content: |
         gap 1
         wait 10
@@ -942,7 +942,7 @@ scenarios:
 - name: finite collections read current state and authored activity dates
   steps:
   - fixture:
-      file: collections.txt
+      path: collections.txt
       content: |
         gap 1
         wait 10
@@ -966,7 +966,7 @@ scenarios:
 - name: repeated calls freeze membership and resume a choice in another process
   steps:
   - fixture:
-      file: each-save.txt
+      path: each-save.txt
       content: |
         gap 4
         wait 30
@@ -985,7 +985,7 @@ scenarios:
         path: saves/save1.json
         json: {path: $.cursor.event, equals: each_demo}
   - fixture:
-      file: each-resume.txt
+      path: each-resume.txt
       content: |
         gap 4
         wait 20
@@ -1005,7 +1005,7 @@ scenarios:
 - name: resolved speakers and portrait targets survive cross-process resume
   steps:
   - fixture:
-      file: speaker-save.txt
+      path: speaker-save.txt
       content: |
         gap 4
         wait 30
@@ -1022,7 +1022,7 @@ scenarios:
         path: saves/save1.json
         json: {path: $.cursor.event, equals: speaker_demo}
   - fixture:
-      file: speaker-resume.txt
+      path: speaker-resume.txt
       content: |
         gap 4
         wait 20
@@ -1046,7 +1046,7 @@ scenarios:
 - name: selected source text survives cross-process resume
   steps:
   - fixture:
-      file: source-save.txt
+      path: source-save.txt
       content: |
         gap 4
         wait 30
@@ -1063,7 +1063,7 @@ scenarios:
         path: saves/save1.json
         json: {path: $.cursor.event, equals: selected_text_demo}
   - fixture:
-      file: source-resume.txt
+      path: source-resume.txt
       content: |
         gap 4
         wait 20
@@ -1088,7 +1088,7 @@ scenarios:
       exit_code: 0
       stderr: {equals: ''}
   - fixture:
-      file: save-roster.txt
+      path: save-roster.txt
       content: |
         gap 4
         wait 30
@@ -1114,7 +1114,7 @@ scenarios:
         path: saves/save1.json
         json: {path: $.cursor.event, equals: roster_demo}
   - fixture:
-      file: resume-roster.txt
+      path: resume-roster.txt
       content: |
         gap 4
         wait 20
@@ -1142,7 +1142,7 @@ scenarios:
 - name: typed activity attributes persist independently of assignment
   steps:
   - fixture:
-      file: inspect.txt
+      path: inspect.txt
       content: |
         gap 1
         wait 10

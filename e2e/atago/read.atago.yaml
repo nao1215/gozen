@@ -158,7 +158,7 @@ scenarios:
 - name: trace filters time and reports diagnostic failures
   steps:
   - fixture:
-      file: trace.jsonl
+      path: trace.jsonl
       content: '{"t":"say","tick":60,"text":"The trail is clear."}
 
         {"t":"music","tick":120,"wanted":"bell","song":""}
@@ -188,7 +188,7 @@ scenarios:
 - name: trace prints layout lines and does not judge them
   steps:
   - fixture:
-      file: trace.jsonl
+      path: trace.jsonl
       content: '{"t":"layout","tick":120,"since":110,"figures":[{"picture":"lead.png","rect":[0,-40,400,800],"content":[40,-30,320,790],"clip":[0,0,1280,720],"alpha":1}],"texts":[{"text":"Pale","rect":[10,10,40,20],"size":15,"color":"#f0f4f8","back":"#e0e0e0","ratio":1.2},{"text":"Clear","rect":[10,40,40,20],"size":15,"color":"#f0f4f8","back":"#202020","ratio":15.1}]}
 
         {"t":"end","tick":240}
@@ -214,7 +214,7 @@ scenarios:
 - name: trace check lets skipping pass lines not read when the setting says so
   steps:
   - fixture:
-      file: trace.jsonl
+      path: trace.jsonl
       content: '{"t":"skip","tick":20,"on":true,"unread":true}
 
         {"t":"say","tick":21,"text":"Passed on purpose","read":false}
@@ -235,7 +235,7 @@ scenarios:
 - name: malformed trace structures fail without panic
   steps:
   - fixture:
-      file: trace.jsonl
+      path: trace.jsonl
       content: '{"t":"state","party":[3]}
 
         '
@@ -415,7 +415,7 @@ scenarios:
 - name: trace sections report numbers without verdicts
   steps:
   - fixture:
-      file: sections.jsonl
+      path: sections.jsonl
       content: |
         {"t":"section","tick":90,"name":"pictures","scope":"mark","frames":60,"ticks":60,"fps":60,"tps":60,"slow_frame_share":1,"heap_inuse_bytes":999999999,"allocations_per_frame":1234}
   - run:
@@ -486,7 +486,7 @@ scenarios:
 - name: trace check judges a late song by --music-late
   steps:
   - fixture:
-      file: trace.jsonl
+      path: trace.jsonl
       content: '{"t":"say","tick":60,"text":"The trail is clear."}
 
         {"t":"music","tick":120,"wanted":"bell","song":""}
@@ -578,7 +578,7 @@ scenarios:
         - {path: '$.data.errors[0]', matches: 'do not end'}
 - name: batch plays cases with a one-game cache and rejects a cache of none
   steps:
-  - fixture: {file: wait.txt, content: "wait 5\nquit\n"}
+  - fixture: {path: wait.txt, content: "wait 5\nquit\n"}
   - run:
       command: python3 -c "import json,sys; open('cases.jsonl','w').write(''.join(json.dumps({'id':i,'args':[g,'--start',s,'--script','wait.txt','--trace',i+'.jsonl']})+chr(10) for i,g,s in (('a',sys.argv[1],'camp'),('b',sys.argv[2],'depot'),('c',sys.argv[1],'camp'))))" "${specdir}/fixtures/game" "${specdir}/fixtures/outfitting"
   - assert: {exit_code: 0}

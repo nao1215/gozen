@@ -5,13 +5,13 @@ scenarios:
 - name: check json reports the mistakes of a stage with file, line and path
   steps:
   - fixture:
-      file: stage/game.yaml
+      path: stage/game.yaml
       content: "schema_version: 3\nid: stage\nstart: {location: square, party: [scout]}\n"
   - fixture:
-      file: stage/assets/bg.png
+      path: stage/assets/bg.png
       content: "a file that exists (its size is not known)"
   - fixture:
-      file: stage/data/world.yaml
+      path: stage/data/world.yaml
       content: |
         classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}
         actors: {scout: {class: walker}}
@@ -45,13 +45,13 @@ scenarios:
 - name: the same words at schema_version 2 ask for version 3
   steps:
   - fixture:
-      file: old/game.yaml
+      path: old/game.yaml
       content: "schema_version: 2\nid: old\nstart: {location: square, party: [scout]}\n"
   - fixture:
-      file: old/assets/bg.png
+      path: old/assets/bg.png
       content: "a file"
   - fixture:
-      file: old/data/world.yaml
+      path: old/data/world.yaml
       content: |
         classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}
         actors: {scout: {class: walker}}
@@ -88,16 +88,16 @@ scenarios:
       stdout:
         contains: nothing to do
   - fixture:
-      file: stage/game.yaml
+      path: stage/game.yaml
       content: "schema_version: 3\nid: stage\nstart: {location: square, party: [scout]}\n"
   - fixture:
-      file: stage/assets/bg.png
+      path: stage/assets/bg.png
       content: "a file"
   - fixture:
-      file: stage/assets/guard.png
+      path: stage/assets/guard.png
       content: "a file"
   - fixture:
-      file: stage/data/world.yaml
+      path: stage/data/world.yaml
       content: |
         classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}
         actors: {scout: {class: walker}}

@@ -6,7 +6,7 @@ scenarios:
   tags: [graphics]
   steps:
   - fixture:
-      file: capture jobs.yaml
+      path: capture jobs.yaml
       content: |
         seed: 7
         shots:
@@ -87,7 +87,7 @@ scenarios:
   tags: [graphics]
   steps:
   - fixture:
-      file: play.txt
+      path: play.txt
       content: |
         gap 12
         wait 10
@@ -128,7 +128,7 @@ scenarios:
   tags: [graphics]
   steps:
   - fixture:
-      file: save.txt
+      path: save.txt
       content: |
         gap 12
         wait 10
@@ -149,7 +149,7 @@ scenarios:
           path: $.state.gold
           equals: 37
   - fixture:
-      file: load.txt
+      path: load.txt
       content: |
         gap 12
         wait 10
@@ -195,7 +195,7 @@ scenarios:
       command: gozen new game --id rpg-play
   - assert: {exit_code: 0}
   - fixture:
-      file: play.txt
+      path: play.txt
       content: |
         gap 12
         wait 10
@@ -220,7 +220,7 @@ scenarios:
       command: gozen new game --template novel --id novel-play
   - assert: {exit_code: 0}
   - fixture:
-      file: play.txt
+      path: play.txt
       content: |
         gap 12
         wait 10
@@ -251,7 +251,7 @@ scenarios:
       command: gozen new game --template campaign --id campaign-play
   - assert: {exit_code: 0}
   - fixture:
-      file: play.txt
+      path: play.txt
       content: |
         wait 10
         order attack hero bridge
@@ -279,10 +279,10 @@ scenarios:
   tags: [graphics]
   steps:
   - fixture:
-      file: overlay/approvals.json
+      path: overlay/approvals.json
       content: '[{"file":"mote.png","approved":false,"required":false,"status":"pending"}]'
   - fixture:
-      file: captures.yaml
+      path: captures.yaml
       content: |
         shots:
           - id: transient
@@ -319,7 +319,7 @@ scenarios:
   tags: [graphics]
   steps:
   - fixture:
-      file: captures.yaml
+      path: captures.yaml
       content: |
         shots:
           - {id: slow, start: camp, script: 'wait 1000000'}
@@ -343,10 +343,10 @@ scenarios:
   tags: [graphics]
   steps:
   - fixture:
-      file: saves/save1.json
+      path: saves/save1.json
       from: fixtures/pre-api-retirement.save
   - fixture:
-      file: continue.txt
+      path: continue.txt
       content: |
         gap 12
         wait 10
@@ -378,7 +378,7 @@ scenarios:
   tags: [graphics]
   steps:
   - fixture:
-      file: story/game.yaml
+      path: story/game.yaml
       content: |
         schema_version: 8
         id: narrative-contract
@@ -394,7 +394,7 @@ scenarios:
               - {label: Arrival, text: 'Visits: {var.visits}', do: [{set: {var.visits: 'var.visits + 1'}}]}
               - {label: Unopened, text: A later note., when: flag.later}
   - fixture:
-      file: story/data/story.yaml
+      path: story/data/story.yaml
       content: |
         actors: {rowan: {name: Rowan}}
         locations: {station: {name: Station}}
@@ -402,7 +402,7 @@ scenarios:
           greeting:
             do: [{respond: {who: rowan, text: Hello}}]
   - fixture:
-      file: story/assets/rowan.yaml
+      path: story/assets/rowan.yaml
       content: |
         people:
           - id: rowan
@@ -410,7 +410,7 @@ scenarios:
               - {id: repeated, when: tag.repeat > 0, say: [Welcome back.]}
               - {id: hello, say: [Welcome.]}
   - fixture:
-      file: story.txt
+      path: story.txt
       content: |
         gap 12
         wait 10
@@ -471,13 +471,13 @@ scenarios:
   # participant speaks. Its hair rises 132 pixels above the face box: the layout
   # line's opaque top stays inside the view's clip both times (the stage's top is
   # at 76, the small view's at 346), and self_backdrop is drawn behind it.
-  - fixture: {file: call/assets/hair.png, from: fixtures/call/hair.png}
-  - fixture: {file: call/assets/room.png, from: fixtures/call/room.png}
+  - fixture: {path: call/assets/hair.png, from: fixtures/call/hair.png}
+  - fixture: {path: call/assets/room.png, from: fixtures/call/room.png}
   - fixture:
-      file: call/assets/faces.json
+      path: call/assets/faces.json
       content: '{"version": 1, "model": "authored-geometric-fixture", "pictures": {"hair.png": {"box": [60, 140, 140, 220], "size": [200, 600], "sha256": "1fe2e170a62da1a14cce6c75215c3825daedd0954269f0b7da9e4e3043d99f1c"}}}'
   - fixture:
-      file: call/game.yaml
+      path: call/game.yaml
       content: |
         schema_version: 11
         id: call-framing
@@ -498,7 +498,7 @@ scenarios:
               chat: {title: Messages}
               call: {address: call.example.test, layout: full, captions: overlay, others: side, still: true, self: hair.png, self_label: Me, self_stage: true, self_backdrop: room.png}
   - fixture:
-      file: call/data/world.yaml
+      path: call/data/world.yaml
       content: |
         actors:
           potter: {name: Potter}
@@ -512,7 +512,7 @@ scenarios:
             - say: {who: me, text: 'Can you hear me?'}
             - say: {who: potter, text: 'Loud and clear.'}
   - fixture:
-      file: call.txt
+      path: call.txt
       content: |
         wait 60
         shot stage
@@ -546,7 +546,7 @@ scenarios:
   # with its burnup, a peek, a carried ticket, the tickets and carousel, a message,
   # the full call with its shared screen, the calendar and the plan.
   - fixture:
-      file: office.txt
+      path: office.txt
       content: |
         gap 4
         wait 30
@@ -617,7 +617,7 @@ scenarios:
   tags: [graphics]
   steps:
   - fixture:
-      file: planning.txt
+      path: planning.txt
       content: |
         gap 4
         wait 30
@@ -665,7 +665,7 @@ scenarios:
   tags: [graphics]
   steps:
   - fixture:
-      file: before.yaml
+      path: before.yaml
       content: |
         shots:
           - {id: same, start: camp, wait: 2}
@@ -676,7 +676,7 @@ scenarios:
       timeout: 45s
   - assert: {exit_code: 0, stderr: {equals: ''}}
   - fixture:
-      file: after.yaml
+      path: after.yaml
       content: |
         shots:
           - {id: same, start: camp, wait: 2}
@@ -727,7 +727,7 @@ scenarios:
   tags: [graphics]
   steps:
   - fixture:
-      file: play.txt
+      path: play.txt
       content: |
         gap 12
         wait 10
@@ -764,7 +764,7 @@ scenarios:
   tags: [graphics]
   steps:
   - fixture:
-      file: memo.txt
+      path: memo.txt
       content: |
         gap 12
         wait 10
@@ -801,7 +801,7 @@ scenarios:
       stderr: {equals: ''}
       file: {path: page/index.html, contains: The courier line reads oddly}
   - fixture:
-      file: resume.txt
+      path: resume.txt
       content: |
         wait 30
         look

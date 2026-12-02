@@ -5,12 +5,12 @@ scenarios:
 - name: GZN1112 for an unknown monster family
   steps:
   - fixture:
-      file: g/game.yaml
+      path: g/game.yaml
       content: "schema_version: 6\nid: g\nstart: {location: camp, party: [scout]}\n"
   - fixture:
-      file: g/data/world.yaml
+      path: g/data/world.yaml
       content: "monster_families: {slime: Slime}\nclasses: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}\nactors: {scout: {class: walker}}\nskills: {attack: {}, guard: {}}\nlocations: {camp: {}}\nenemies: {mote: {name: Mote, image: x.png, family: missing, rank: 1, monster_class: walker, recruit: {chance: 1}, stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}}}\n"
-  - fixture: {file: g/assets/x.png, content: x}
+  - fixture: {path: g/assets/x.png, content: x}
   - run: {command: "gozen check --only structure g"}
   - assert:
       exit_code: 1
@@ -18,12 +18,12 @@ scenarios:
 - name: GZN0116 for an unobtainable monster
   steps:
   - fixture:
-      file: g/game.yaml
+      path: g/game.yaml
       content: "schema_version: 6\nid: g\nstart: {location: camp, party: [scout]}\n"
   - fixture:
-      file: g/data/world.yaml
+      path: g/data/world.yaml
       content: "monster_families: {slime: Slime}\nclasses: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}\nactors: {scout: {class: walker}}\nskills: {attack: {}, guard: {}}\nlocations: {camp: {}}\nenemies: {mote: {name: Mote, image: x.png, family: slime, rank: 1, monster_class: walker, recruit: {chance: 1}, stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}}, wisp: {name: Wisp, image: x.png, family: slime, rank: 2, monster_class: walker, stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}}}\n"
-  - fixture: {file: g/assets/x.png, content: x}
+  - fixture: {path: g/assets/x.png, content: x}
   - run: {command: "gozen check --only structure g"}
   - assert:
       exit_code: 0
@@ -31,18 +31,18 @@ scenarios:
 - name: GZN0118 for a stream episode shorter than 10 minutes
   steps:
   - fixture:
-      file: g/game.yaml
+      path: g/game.yaml
       content: "schema_version: 9\nid: g\nstart: {location: room}\nstreams: data/streams.yaml\n"
   - fixture:
-      file: g/data/world.yaml
+      path: g/data/world.yaml
       content: "actors: {host: {name: Host, puppet: p/rig.yaml}}\nlocations: {room: {}}\n"
   - fixture:
-      file: g/data/streams.yaml
+      path: g/data/streams.yaml
       content: "timing: {say: 2, per_char: 0.1, chat: 2, ask: 10}\ntips: [10]\ncrowd: {names: [leaf], lines: [Hi], tip_lines: [Here], rate: 0.5}\nchannels: [{id: host, actor: host, room: x.png, frame: {cx: 1, top: 0, bottom: 1}, episodes: [streams/one.yaml]}]\n"
-  - fixture: {file: g/streams/one.yaml, content: "title: Short\nlobby: [Short]\nparts: [[{say: Hello.}]]\n"}
-  - fixture: {file: g/assets/p/rig.yaml, content: "base: base.png\nface: normal\nfaces: {normal: {}}\n"}
-  - fixture: {file: g/assets/p/base.png, from: fixtures/game/assets/mote.png}
-  - fixture: {file: g/assets/x.png, content: x}
+  - fixture: {path: g/streams/one.yaml, content: "title: Short\nlobby: [Short]\nparts: [[{say: Hello.}]]\n"}
+  - fixture: {path: g/assets/p/rig.yaml, content: "base: base.png\nface: normal\nfaces: {normal: {}}\n"}
+  - fixture: {path: g/assets/p/base.png, from: fixtures/game/assets/mote.png}
+  - fixture: {path: g/assets/x.png, content: x}
   - run: {command: "gozen check --only structure g"}
   - assert:
       exit_code: 0
@@ -50,19 +50,19 @@ scenarios:
 - name: GZN0119 for a stream voice that is the voice of no line
   steps:
   - fixture:
-      file: g/game.yaml
+      path: g/game.yaml
       content: "schema_version: 9\nid: g\nstart: {location: room}\nstreams: data/streams.yaml\n"
   - fixture:
-      file: g/data/world.yaml
+      path: g/data/world.yaml
       content: "actors: {host: {name: Host, puppet: p/rig.yaml}}\nlocations: {room: {}}\n"
   - fixture:
-      file: g/data/streams.yaml
+      path: g/data/streams.yaml
       content: "voices: voice\ntiming: {say: 2, per_char: 0.1, chat: 2, ask: 10}\ntips: [10]\ncrowd: {names: [leaf], lines: [Hi], tip_lines: [Here], rate: 0.5}\nchannels: [{id: host, actor: host, room: x.png, frame: {cx: 1, top: 0, bottom: 1}, episodes: [streams/one.yaml]}]\n"
-  - fixture: {file: g/streams/one.yaml, content: "title: Short\nlobby: [Short]\nparts: [[{say: Hello.}]]\n"}
-  - fixture: {file: g/assets/p/rig.yaml, content: "base: base.png\nface: normal\nfaces: {normal: {}}\n"}
-  - fixture: {file: g/assets/p/base.png, from: fixtures/game/assets/mote.png}
-  - fixture: {file: g/assets/x.png, content: x}
-  - fixture: {file: g/assets/voice/host/0000000000000000.ogg, content: x}
+  - fixture: {path: g/streams/one.yaml, content: "title: Short\nlobby: [Short]\nparts: [[{say: Hello.}]]\n"}
+  - fixture: {path: g/assets/p/rig.yaml, content: "base: base.png\nface: normal\nfaces: {normal: {}}\n"}
+  - fixture: {path: g/assets/p/base.png, from: fixtures/game/assets/mote.png}
+  - fixture: {path: g/assets/x.png, content: x}
+  - fixture: {path: g/assets/voice/host/0000000000000000.ogg, content: x}
   - run: {command: "gozen check --only structure g"}
   - assert:
       exit_code: 0
@@ -70,20 +70,20 @@ scenarios:
 - name: GZN0120 for a stream voice that is not Ogg Vorbis
   steps:
   - fixture:
-      file: g/game.yaml
+      path: g/game.yaml
       content: "schema_version: 9\nid: g\nstart: {location: room}\nstreams: data/streams.yaml\n"
   - fixture:
-      file: g/data/world.yaml
+      path: g/data/world.yaml
       content: "actors: {host: {name: Host, puppet: p/rig.yaml}}\nlocations: {room: {}}\n"
   - fixture:
-      file: g/data/streams.yaml
+      path: g/data/streams.yaml
       content: "voices: voice\ntiming: {say: 2, per_char: 0.1, chat: 2, ask: 10}\ntips: [10]\ncrowd: {names: [leaf], lines: [Hi], tip_lines: [Here], rate: 0.5}\nchannels: [{id: host, actor: host, room: x.png, frame: {cx: 1, top: 0, bottom: 1}, episodes: [streams/one.yaml]}]\n"
-  - fixture: {file: g/streams/one.yaml, content: "title: Short\nlobby: [Short]\nparts: [[{say: Hello.}]]\n"}
-  - fixture: {file: g/assets/p/rig.yaml, content: "base: base.png\nface: normal\nfaces: {normal: {}}\n"}
-  - fixture: {file: g/assets/p/base.png, from: fixtures/game/assets/mote.png}
-  - fixture: {file: g/assets/x.png, content: x}
+  - fixture: {path: g/streams/one.yaml, content: "title: Short\nlobby: [Short]\nparts: [[{say: Hello.}]]\n"}
+  - fixture: {path: g/assets/p/rig.yaml, content: "base: base.png\nface: normal\nfaces: {normal: {}}\n"}
+  - fixture: {path: g/assets/p/base.png, from: fixtures/game/assets/mote.png}
+  - fixture: {path: g/assets/x.png, content: x}
   # the voice of "Hello." (the first 16 hex digits of its SHA-1), written as a WAV
-  - fixture: {file: g/assets/voice/host/9b56d519ccd9e1e5.ogg, content: "RIFF....WAVEfmt "}
+  - fixture: {path: g/assets/voice/host/9b56d519ccd9e1e5.ogg, content: "RIFF....WAVEfmt "}
   - run: {command: "gozen check --only structure g"}
   - assert:
       exit_code: 0
@@ -91,10 +91,10 @@ scenarios:
 - name: GZN0121 for a small picture of a browser export's link card
   steps:
   - fixture:
-      file: g/game.yaml
+      path: g/game.yaml
       content: "schema_version: 9\nid: g\nstart: {location: room}\nweb: {url: 'https://example.org/g/', image: card.png}\n"
-  - fixture: {file: g/data/world.yaml, content: "locations: {room: {}}\n"}
-  - fixture: {file: g/assets/card.png, from: fixtures/game/assets/mote.png}
+  - fixture: {path: g/data/world.yaml, content: "locations: {room: {}}\n"}
+  - fixture: {path: g/assets/card.png, from: fixtures/game/assets/mote.png}
   - run: {command: "gozen check --only structure g"}
   - assert:
       exit_code: 0
@@ -102,12 +102,12 @@ scenarios:
 - name: GZN1113 for a recruit level above the monster class maximum
   steps:
   - fixture:
-      file: g/game.yaml
+      path: g/game.yaml
       content: "schema_version: 6\nid: g\nstart: {location: camp, party: [scout]}\n"
   - fixture:
-      file: g/data/world.yaml
+      path: g/data/world.yaml
       content: "monster_families: {slime: Slime}\nclasses: {walker: {max_level: 2, stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}\nactors: {scout: {class: walker}}\nskills: {attack: {}, guard: {}}\nlocations: {camp: {}}\nenemies: {mote: {name: Mote, image: x.png, family: slime, rank: 1, monster_class: walker, recruit: {chance: 1, level: 3}, stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}}}\n"
-  - fixture: {file: g/assets/x.png, content: x}
+  - fixture: {path: g/assets/x.png, content: x}
   - run: {command: "gozen check --only structure g"}
   - assert:
       exit_code: 1
@@ -188,10 +188,10 @@ scenarios:
 - name: GZN1101 for a reference to a troop that is not defined
   steps:
   - fixture:
-      file: g/game.yaml
+      path: g/game.yaml
       content: "schema_version: 2\nid: g\nstart: {location: camp, party: [scout]}\n"
   - fixture:
-      file: g/data/world.yaml
+      path: g/data/world.yaml
       content: "classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}\nactors: {scout: {class: walker}}\nskills: {attack: {}, guard: {}}\nlocations: {camp: {}}\nevents: {bad: {do: [{battle: wolves}]}}\n"
   - run:
       command: gozen check --only structure g
@@ -202,13 +202,13 @@ scenarios:
 - name: GZN1102 for a location defined in two files
   steps:
   - fixture:
-      file: g/game.yaml
+      path: g/game.yaml
       content: "schema_version: 2\nid: g\nstart: {location: camp, party: [scout]}\n"
   - fixture:
-      file: g/data/world.yaml
+      path: g/data/world.yaml
       content: "classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}\nactors: {scout: {class: walker}}\nskills: {attack: {}, guard: {}}\nlocations: {camp: {}}\n"
   - fixture:
-      file: g/data/more.yaml
+      path: g/data/more.yaml
       content: "locations: {camp: {}}\n"
   - run:
       command: gozen check --only structure g
@@ -219,10 +219,10 @@ scenarios:
 - name: GZN1103 for an expression with an unknown name
   steps:
   - fixture:
-      file: g/game.yaml
+      path: g/game.yaml
       content: "schema_version: 2\nid: g\nstart: {location: camp, party: [scout]}\n"
   - fixture:
-      file: g/data/world.yaml
+      path: g/data/world.yaml
       content: "classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}\nactors: {scout: {class: walker}}\nskills: {attack: {}, guard: {}}\nlocations: {camp: {actions: [{label: Go, when: nope > 1, do: []}]}}\n"
   - run:
       command: gozen check --only structure g
@@ -233,10 +233,10 @@ scenarios:
 - name: GZN1104 for an exit without to or do
   steps:
   - fixture:
-      file: g/game.yaml
+      path: g/game.yaml
       content: "schema_version: 2\nid: g\nstart: {location: camp, party: [scout]}\n"
   - fixture:
-      file: g/data/world.yaml
+      path: g/data/world.yaml
       content: "classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}\nactors: {scout: {class: walker}}\nskills: {attack: {}, guard: {}}\nlocations: {camp: {exits: [{label: Out}]}}\n"
   - run:
       command: gozen check --only structure g
@@ -247,10 +247,10 @@ scenarios:
 - name: GZN1105 for a picture that is not in assets
   steps:
   - fixture:
-      file: g/game.yaml
+      path: g/game.yaml
       content: "schema_version: 2\nid: g\nstart: {location: camp, party: [scout]}\n"
   - fixture:
-      file: g/data/world.yaml
+      path: g/data/world.yaml
       content: "classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}\nactors: {scout: {class: walker}}\nskills: {attack: {}, guard: {}}\nlocations: {camp: {}}\nevents: {e: {do: [{image: absent.png}]}}\n"
   - run:
       command: gozen check --only structure g
@@ -261,10 +261,10 @@ scenarios:
 - name: GZN1106 for a balloon size out of its range
   steps:
   - fixture:
-      file: g/game.yaml
+      path: g/game.yaml
       content: "schema_version: 3\nid: g\nstart: {location: camp, party: [scout]}\nui: {balloon: 5}\n"
   - fixture:
-      file: g/data/world.yaml
+      path: g/data/world.yaml
       content: "classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}\nactors: {scout: {class: walker}}\nskills: {attack: {}, guard: {}}\nlocations: {camp: {}}\n"
   - run:
       command: gozen check --only structure g
@@ -275,10 +275,10 @@ scenarios:
 - name: GZN1107 for a trigger that is not one of its words
   steps:
   - fixture:
-      file: g/game.yaml
+      path: g/game.yaml
       content: "schema_version: 2\nid: g\nstart: {location: camp, party: [scout]}\n"
   - fixture:
-      file: g/data/world.yaml
+      path: g/data/world.yaml
       content: "classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}\nactors: {scout: {class: walker}}\nskills: {attack: {}, guard: {}}\nlocations: {camp: {}}\nevents: {e: {trigger: sometimes, do: []}}\n"
   - run:
       command: gozen check --only structure g
@@ -289,10 +289,10 @@ scenarios:
 - name: GZN1108 for a word of a newer schema_version
   steps:
   - fixture:
-      file: g/game.yaml
+      path: g/game.yaml
       content: "schema_version: 1\nid: g\nstart: {location: camp, party: [scout]}\n"
   - fixture:
-      file: g/data/world.yaml
+      path: g/data/world.yaml
       content: "classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}\nactors: {scout: {class: walker}}\nskills: {attack: {}, guard: {}}\nlocations: {camp: {actions: [{label: Look, do: [{pick: Look}]}]}}\n"
   - run:
       command: gozen check --only structure g
@@ -303,10 +303,10 @@ scenarios:
 - name: GZN1109 for a YAML file that does not parse
   steps:
   - fixture:
-      file: g/game.yaml
+      path: g/game.yaml
       content: "schema_version: 2\nid: g\nstart: {location: camp, party: [scout]}\n"
   - fixture:
-      file: g/data/world.yaml
+      path: g/data/world.yaml
       content: "classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}\nactors: {scout: {class: walker}}\nskills: {attack: {}, guard: {}}\nlocations: {camp: [\n"
   - run:
       command: gozen check --only structure g
@@ -317,13 +317,13 @@ scenarios:
 - name: GZN1201 for a font that is not a font
   steps:
   - fixture:
-      file: g/game.yaml
+      path: g/game.yaml
       content: "schema_version: 2\nid: g\nstart: {location: camp, party: [scout]}\nfonts: {regular: regular.ttf}\n"
   - fixture:
-      file: g/data/world.yaml
+      path: g/data/world.yaml
       content: "classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}\nactors: {scout: {class: walker}}\nskills: {attack: {}, guard: {}}\nlocations: {camp: {}}\n"
   - fixture:
-      file: g/assets/regular.ttf
+      path: g/assets/regular.ttf
       content: "not a font"
   - run:
       command: gozen check g
@@ -336,10 +336,10 @@ scenarios:
 - name: a game without fonts is laid out with the built-in font and passes
   steps:
   - fixture:
-      file: g/game.yaml
+      path: g/game.yaml
       content: "schema_version: 2\nid: g\nstart: {location: camp, party: [scout]}\n"
   - fixture:
-      file: g/data/world.yaml
+      path: g/data/world.yaml
       content: "classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}\nactors: {scout: {class: walker}}\nskills: {attack: {}, guard: {}}\nlocations: {camp: {}}\n"
   - run:
       command: gozen check g
@@ -358,10 +358,10 @@ scenarios:
 - name: a game without fonts warns about characters the built-in font cannot draw
   steps:
   - fixture:
-      file: g/game.yaml
+      path: g/game.yaml
       content: "schema_version: 2\nid: g\nstart: {location: camp, party: [scout]}\n"
   - fixture:
-      file: g/data/world.yaml
+      path: g/data/world.yaml
       content: "classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}\nactors: {scout: {class: walker, name: 旅人}}\nskills: {attack: {}, guard: {}}\nlocations: {camp: {}}\n"
   - run:
       command: gozen check g
@@ -374,13 +374,13 @@ scenarios:
 - name: GZN0101 for a line too long for the message window
   steps:
   - fixture:
-      file: g/game.yaml
+      path: g/game.yaml
       content: "schema_version: 2\nid: g\nstart: {location: camp, party: [scout]}\nfonts: {regular: regular.ttf}\n"
   - fixture:
-      file: g/data/world.yaml
+      path: g/data/world.yaml
       content: "classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}\nactors: {scout: {class: walker}}\nskills: {attack: {}, guard: {}}\nlocations: {camp: {}}\nevents: {e: {do: [{say: 'aaaa bbbb cccc dddd eeee ffff gggg hhhh iiii jjjj kkkk llll mmmm nnnn oooo pppp qqqq rrrr ssss tttt uuuu vvvv wwww xxxx yyyy zzzz aaaa bbbb cccc dddd eeee ffff gggg hhhh iiii jjjj kkkk llll mmmm nnnn oooo pppp qqqq rrrr ssss tttt uuuu vvvv wwww xxxx yyyy zzzz aaaa bbbb cccc dddd eeee ffff gggg hhhh iiii jjjj kkkk llll mmmm nnnn oooo pppp qqqq rrrr ssss tttt uuuu vvvv wwww xxxx yyyy zzzz aaaa bbbb cccc dddd eeee ffff gggg hhhh iiii jjjj kkkk llll mmmm nnnn oooo pppp qqqq rrrr ssss tttt uuuu vvvv wwww xxxx yyyy zzzz aaaa bbbb cccc dddd'}]}}\n"
   - fixture:
-      file: g/assets/regular.ttf
+      path: g/assets/regular.ttf
       from: fixtures/game/assets/regular.ttf
   - run:
       command: gozen check g
@@ -391,16 +391,16 @@ scenarios:
 - name: GZN0102 for a stage person without a face box
   steps:
   - fixture:
-      file: g/game.yaml
+      path: g/game.yaml
       content: "schema_version: 3\nid: g\nstart: {location: camp, party: [scout]}\n"
   - fixture:
-      file: g/data/world.yaml
+      path: g/data/world.yaml
       content: "classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}\nactors: {scout: {class: walker}}\nskills: {attack: {}, guard: {}}\nlocations:\n  camp:\n    background: bg.png\n    stage:\n      scale: [{at: [50, 90], height: 40}, {at: [50, 10], height: 10}]\n      walk: [[[0, 0], [100, 0], [100, 100], [0, 100]]]\n      spots: {gate: {at: [50, 50]}}\n      people: [{id: guard, at: [20, 20]}]\n    people: [{id: guard, name: Guard, image: guard.png, bubbles: [Hello]}]\n"
   - fixture:
-      file: g/assets/bg.png
+      path: g/assets/bg.png
       content: "x"
   - fixture:
-      file: g/assets/guard.png
+      path: g/assets/guard.png
       content: "x"
   - run:
       command: gozen check --only structure g
@@ -411,13 +411,13 @@ scenarios:
 - name: GZN0103 for a spot without do
   steps:
   - fixture:
-      file: g/game.yaml
+      path: g/game.yaml
       content: "schema_version: 3\nid: g\nstart: {location: camp, party: [scout]}\n"
   - fixture:
-      file: g/data/world.yaml
+      path: g/data/world.yaml
       content: "classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}\nactors: {scout: {class: walker}}\nskills: {attack: {}, guard: {}}\nlocations:\n  camp:\n    background: bg.png\n    stage:\n      scale: [{at: [50, 90], height: 40}, {at: [50, 10], height: 10}]\n      walk: [[[0, 0], [100, 0], [100, 100], [0, 100]]]\n      spots: {gate: {at: [50, 50]}, corner: {at: [60, 60], name: Corner}}\n"
   - fixture:
-      file: g/assets/bg.png
+      path: g/assets/bg.png
       content: "x"
   - run:
       command: gozen check --only structure g
@@ -428,13 +428,13 @@ scenarios:
 - name: GZN0104 for a walk polygon that crosses itself
   steps:
   - fixture:
-      file: g/game.yaml
+      path: g/game.yaml
       content: "schema_version: 3\nid: g\nstart: {location: camp, party: [scout]}\n"
   - fixture:
-      file: g/data/world.yaml
+      path: g/data/world.yaml
       content: "classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}\nactors: {scout: {class: walker}}\nskills: {attack: {}, guard: {}}\nlocations:\n  camp:\n    background: bg.png\n    stage:\n      scale: [{at: [50, 90], height: 40}, {at: [50, 10], height: 10}]\n      walk: [[[0, 0], [100, 0], [0, 100], [100, 100]]]\n      spots: {gate: {at: [50, 20]}}\n"
   - fixture:
-      file: g/assets/bg.png
+      path: g/assets/bg.png
       content: "x"
   - run:
       command: gozen check --only structure g
@@ -445,10 +445,10 @@ scenarios:
 - name: GZN0105 for Japanese text without language
   steps:
   - fixture:
-      file: g/game.yaml
+      path: g/game.yaml
       content: "schema_version: 2\nid: g\ntitle: 旅の宿\nstart: {location: camp, party: [scout]}\n"
   - fixture:
-      file: g/data/world.yaml
+      path: g/data/world.yaml
       content: "classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}\nactors: {scout: {class: walker}}\nskills: {attack: {}, guard: {}}\nlocations: {camp: {}}\n"
   - run:
       command: gozen check --only structure g
@@ -459,13 +459,13 @@ scenarios:
 - name: GZN0106 for an AI target that a self skill ignores
   steps:
   - fixture:
-      file: g/game.yaml
+      path: g/game.yaml
       content: "schema_version: 2\nid: g\nstart: {location: camp, party: [scout]}\n"
   - fixture:
-      file: g/data/world.yaml
+      path: g/data/world.yaml
       content: "classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}\nactors: {scout: {class: walker}}\nskills: {attack: {}, guard: {}, boost: {scope: self}}\nlocations: {camp: {}}\nenemies: {slime: {image: s.png, stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, ai: [{use: boost, target: {pick: min, by: t.hp}}]}}\n"
   - fixture:
-      file: g/assets/s.png
+      path: g/assets/s.png
       content: "x"
   - run:
       command: gozen check --only structure g
@@ -476,10 +476,10 @@ scenarios:
 - name: GZN0107 for a set that reads its own target
   steps:
   - fixture:
-      file: g/game.yaml
+      path: g/game.yaml
       content: "schema_version: 2\nid: g\nstart: {location: camp, party: [scout]}\n"
   - fixture:
-      file: g/data/world.yaml
+      path: g/data/world.yaml
       content: "classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}\nactors: {scout: {class: walker}}\nskills: {attack: {}, guard: {}}\nlocations: {camp: {actions: [{label: Go, do: [{set: {var.a: 1, var.b: var.a + 1}}]}]}}\n"
   - run:
       command: gozen check --only structure g
@@ -490,10 +490,10 @@ scenarios:
 - name: GZN0108 for a set of a level outside the development mode
   steps:
   - fixture:
-      file: g/game.yaml
+      path: g/game.yaml
       content: "schema_version: 2\nid: g\nstart: {location: camp, party: [scout]}\n"
   - fixture:
-      file: g/data/world.yaml
+      path: g/data/world.yaml
       content: "classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}\nactors: {scout: {class: walker}}\nskills: {attack: {}, guard: {}}\nlocations: {camp: {actions: [{label: Train, do: [{set: {actor.scout.level: 5}}]}]}}\n"
   - run:
       command: gozen check --only structure g
@@ -514,10 +514,10 @@ scenarios:
 - name: GZN1111 for a theme whose pictures are not in the game
   steps:
   - fixture:
-      file: g/game.yaml
+      path: g/game.yaml
       content: "schema_version: 2\nid: g\nstart: {location: cave, party: [scout]}\n"
   - fixture:
-      file: g/data/world.yaml
+      path: g/data/world.yaml
       content: "classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}\nactors: {scout: {class: walker}}\nskills: {attack: {}, guard: {}}\nlocations: {cave: {name: Cave, dungeon: {theme: cave, map: \"#####\\n#S..#\\n#####\", tiles: {S: {start: true}}}}}\n"
   - run:
       command: gozen check --only structure g
@@ -530,10 +530,10 @@ scenarios:
 - name: check json carries the code of a definition error
   steps:
   - fixture:
-      file: g/game.yaml
+      path: g/game.yaml
       content: "schema_version: 2\nid: g\nstart: {location: camp, party: [scout]}\n"
   - fixture:
-      file: g/data/world.yaml
+      path: g/data/world.yaml
       content: "classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}\nactors: {scout: {class: walker}}\nskills: {attack: {}, guard: {}}\nlocations: {camp: {}}\nevents: {bad: {do: [{battle: wolves}]}}\n"
   - run:
       command: gozen check --format json --only structure g
@@ -545,7 +545,7 @@ scenarios:
 - name: GZN1401 for a broken line of a trace
   steps:
   - fixture:
-      file: run.jsonl
+      path: run.jsonl
       content: "{\n"
   - run:
       command: gozen trace run.jsonl
@@ -556,7 +556,7 @@ scenarios:
 - name: GZN1402 and GZN1403 for the faults trace --check finds
   steps:
   - fixture:
-      file: run.jsonl
+      path: run.jsonl
       content: "{\"t\":\"say\",\"tick\":0,\"who\":\"rin\",\"text\":\"Hello.\"}\n{\"t\":\"stand\",\"tick\":1,\"since\":0,\"speaker\":\"rin\",\"standing\":true,\"figures\":[]}\n{\"t\":\"music\",\"tick\":0,\"wanted\":\"bell\",\"song\":\"\"}\n{\"t\":\"end\",\"tick\":120}\n"
   - run:
       command: gozen trace run.jsonl --check
@@ -567,7 +567,7 @@ scenarios:
 - name: GZN1404 for a line not read that skipping passed
   steps:
   - fixture:
-      file: run.jsonl
+      path: run.jsonl
       content: "{\"t\":\"skip\",\"tick\":0,\"on\":true}\n{\"t\":\"say\",\"tick\":4,\"text\":\"Hello.\",\"read\":false}\n{\"t\":\"end\",\"tick\":10}\n"
   - run:
       command: gozen trace run.jsonl --check
@@ -578,7 +578,7 @@ scenarios:
 - name: GZN1405 for a rollback that did not go back
   steps:
   - fixture:
-      file: run.jsonl
+      path: run.jsonl
       content: "{\"t\":\"rollback\",\"tick\":5,\"from\":3,\"to\":3,\"event\":\"story\"}\n{\"t\":\"end\",\"tick\":10}\n"
   - run:
       command: gozen trace run.jsonl --check
@@ -589,7 +589,7 @@ scenarios:
 - name: GZN1406 for a voice that could not be read
   steps:
   - fixture:
-      file: run.jsonl
+      path: run.jsonl
       content: "{\"t\":\"say\",\"tick\":4,\"text\":\"Hello.\",\"read\":false}\n{\"t\":\"voice\",\"tick\":4,\"file\":\"keeper/voice/hello.ogg\",\"missing\":true}\n{\"t\":\"end\",\"tick\":10}\n"
   - run:
       command: gozen trace run.jsonl --check
@@ -600,13 +600,13 @@ scenarios:
 - name: GZN0109 for the lines of a voiced actor without a voice
   steps:
   - fixture:
-      file: voiced/game.yaml
+      path: voiced/game.yaml
       content: "schema_version: 4\nid: voiced\nstart: {location: room, party: [reader]}\n"
   - fixture:
-      file: voiced/assets/reader/voice/hello.wav
+      path: voiced/assets/reader/voice/hello.wav
       content: "a stub"
   - fixture:
-      file: voiced/data/world.yaml
+      path: voiced/data/world.yaml
       content: |
         classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}
         actors: {reader: {class: walker, voices: reader/voice}}
@@ -626,10 +626,10 @@ scenarios:
 - name: GZN0110 and GZN0111 for a stray translation and a text not translated
   steps:
   - fixture:
-      file: twolang/game.yaml
+      path: twolang/game.yaml
       content: "schema_version: 4\nid: twolang\nstart: {location: room, party: [reader]}\nwritten_in: en\nlanguages: [en, ja]\n"
   - fixture:
-      file: twolang/data/world.yaml
+      path: twolang/data/world.yaml
       content: |
         classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}
         actors: {reader: {class: walker}}
@@ -641,7 +641,7 @@ scenarios:
               - say: Hi.
               - choice: [{label: Stay}]
   - fixture:
-      file: twolang/lang/ja.yaml
+      path: twolang/lang/ja.yaml
       content: "text:\n  Hi.: こんにちは。\n  Room: 部屋\n  Gone line: 消えた台詞\n"
   - run:
       command: gozen check --only structure twolang
@@ -652,10 +652,10 @@ scenarios:
 - name: GZN0112 and GZN0113 for a flag set but never read and one read but never set
   steps:
   - fixture:
-      file: flags/game.yaml
+      path: flags/game.yaml
       content: "schema_version: 4\nid: flags\nstart: {location: room, party: [reader]}\n"
   - fixture:
-      file: flags/data/world.yaml
+      path: flags/data/world.yaml
       content: |
         classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}
         actors: {reader: {class: walker}}
@@ -681,10 +681,10 @@ scenarios:
 - name: GZN0114 for a function's name used as a value
   steps:
   - fixture:
-      file: fnvalue/game.yaml
+      path: fnvalue/game.yaml
       content: "schema_version: 4\nid: fnvalue\nstart: {location: room, party: [reader]}\n"
   - fixture:
-      file: fnvalue/data/world.yaml
+      path: fnvalue/data/world.yaml
       content: |
         classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}
         actors: {reader: {class: walker}}
@@ -704,13 +704,13 @@ scenarios:
 - name: GZN0115 for an encounter enemy with no monster book lore
   steps:
   - fixture:
-      file: bestiary/game.yaml
+      path: bestiary/game.yaml
       content: "schema_version: 4\nid: bestiary\nstart: {location: room, party: [reader]}\nui: {bestiary: true}\n"
   - fixture:
-      file: bestiary/assets/mote.png
+      path: bestiary/assets/mote.png
       content: "asset sentinel"
   - fixture:
-      file: bestiary/data/world.yaml
+      path: bestiary/data/world.yaml
       content: |
         classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}
         actors: {reader: {class: walker}}
@@ -727,7 +727,7 @@ scenarios:
 - name: GZN1501 and GZN1502 for an output that exists or lies inside an input
   steps:
   - fixture:
-      file: taken/keep
+      path: taken/keep
       content: "keep"
   - run:
       command: gozen trial "${specdir}/fixtures/game" --out taken
@@ -744,10 +744,10 @@ scenarios:
 - name: GZN1701 for an asset that is not approved
   steps:
   - fixture:
-      file: overlay/approvals.json
+      path: overlay/approvals.json
       content: '[{"file": "mote.png", "source": "dd6fc1bb744b21e9181f1c61ad9c68c613247523a23223c7ac3bdc69cd849f5f", "required": false, "approved": false}]'
   - fixture:
-      file: inspect.jsonl
+      path: inspect.jsonl
       content: "{\"file\": \"mote.png\", \"source\": \"dd6fc1bb744b21e9181f1c61ad9c68c613247523a23223c7ac3bdc69cd849f5f\", \"required\": false, \"approved\": false}\n"
   - run:
       command: gozen release "${specdir}/fixtures/game" --out out --overlay overlay --inspect inspect.jsonl
@@ -758,7 +758,7 @@ scenarios:
 - name: GZN1702 for inspection records that cannot be read
   steps:
   - fixture:
-      file: overlay/approvals.json
+      path: overlay/approvals.json
       content: '[]'
   - run:
       command: gozen release "${specdir}/fixtures/game" --out out --overlay overlay --inspect absent.jsonl
@@ -769,16 +769,16 @@ scenarios:
 - name: GZN1703 for a picture a release refers to that is not there
   steps:
   - fixture:
-      file: g/game.yaml
+      path: g/game.yaml
       content: "schema_version: 2\nid: g\nstart: {location: camp, party: [scout]}\n"
   - fixture:
-      file: g/data/world.yaml
+      path: g/data/world.yaml
       content: "classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}\nactors: {scout: {class: walker}}\nskills: {attack: {}, guard: {}}\nlocations: {camp: {actions: [{label: Look, do: [{image: absent.png}]}]}}\n"
   - fixture:
-      file: overlay/approvals.json
+      path: overlay/approvals.json
       content: '[]'
   - fixture:
-      file: inspect.jsonl
+      path: inspect.jsonl
       content: "{\"file\": \"other.png\", \"source\": \"00\", \"required\": false, \"approved\": true}\n"
   - run:
       command: gozen release g --out out --overlay overlay --inspect inspect.jsonl
@@ -789,13 +789,13 @@ scenarios:
 - name: GZN1704 for a trial.yaml that cannot be read
   steps:
   - fixture:
-      file: g/game.yaml
+      path: g/game.yaml
       content: "schema_version: 2\nid: g\nstart: {location: camp, party: [scout]}\n"
   - fixture:
-      file: g/data/world.yaml
+      path: g/data/world.yaml
       content: "classes: {walker: {stats: {mhp: 9, mmp: 0, atk: 1, def: 1, mat: 1, mdf: 1, agi: 1, luk: 1}, exp_for: level * 9}}\nactors: {scout: {class: walker}}\nskills: {attack: {}, guard: {}}\nlocations: {camp: {}}\n"
   - fixture:
-      file: g/trial.yaml
+      path: g/trial.yaml
       content: "assume: {gold: 1}\n"
   - run:
       command: gozen trial g --out out
@@ -806,10 +806,10 @@ scenarios:
 - name: GZN0123 for an opted-in speech inconsistency
   steps:
   - fixture:
-      file: g/game.yaml
+      path: g/game.yaml
       content: "schema_version: 10\nid: g\nlanguage: en\nstart: {location: room}\n"
   - fixture:
-      file: g/data/world.yaml
+      path: g/data/world.yaml
       content: "locations: {room: {name: Room}}\nactors: {potter: {name: Potter, speech: {en: {first_person: {preferred: I, avoid: [we]}}}}}\nevents: {hello: {do: [{say: {who: potter, text: 'we agree'}}]}}\n"
   - run: {command: "gozen check --only structure g"}
   - assert:
@@ -818,10 +818,10 @@ scenarios:
 - name: strict warning budgets detect growth per file
   steps:
   - fixture:
-      file: g/game.yaml
+      path: g/game.yaml
       content: "schema_version: 11\nid: budget\nstart: {event: intro, location: camp}\n"
   - fixture:
-      file: g/data/events.yaml
+      path: g/data/events.yaml
       content: "locations: {camp: {}}\nevents: {intro: {do: [{set: {flag.unused: true}}]}}\n"
   - run: {command: "gozen check g --only structure --strict"}
   - assert:
@@ -834,7 +834,7 @@ scenarios:
   - run: {command: "gozen check g --only structure --strict --baseline baseline.json"}
   - assert: {exit_code: 0}
   - fixture:
-      file: g/data/other.yaml
+      path: g/data/other.yaml
       content: "events: {other: {trigger: auto, when: 'false', do: [{set: {flag.other: true}}]}}\n"
   - run: {command: "gozen check g --only structure --baseline baseline.json"}
   - assert:
@@ -843,10 +843,10 @@ scenarios:
 - name: GZN0124 reports a single unused event
   steps:
   - fixture:
-      file: g/game.yaml
+      path: g/game.yaml
       content: "schema_version: 11\nid: unused\nstart: {location: camp, event: intro}\n"
   - fixture:
-      file: g/data/world.yaml
+      path: g/data/world.yaml
       content: "locations: {camp: {}}\nevents: {intro: [{say: Hello}], leftover: [{say: Unused}]}\n"
   - run: {command: "gozen check g --only structure"}
   - assert:
