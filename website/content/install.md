@@ -15,6 +15,18 @@ Download the archive for your OS and processor from [Releases](https://github.co
 brew install --cask nao1215/tap/gozen   # macOS and Linux with Homebrew
 ```
 
+On Windows, use [Scoop](https://scoop.sh/):
+
+<!-- verify: skip adds the Scoop bucket, outside the repository -->
+```shell
+scoop bucket add nao1215 https://github.com/nao1215/scoop-bucket
+```
+
+<!-- verify: skip installs from the Scoop bucket, outside the repository -->
+```shell
+scoop install gozen
+```
+
 [The release page](https://github.com/nao1215/gozen/releases) has `.tar.gz` and `.zip` archives for Linux, macOS and Windows (amd64 and arm64) and `.deb`, `.rpm` and `.apk` packages for Linux. The prebuilt binaries are built without cgo, so `gozen mosaic` has no ONNX inference in them. [Verifying a release](#verifying-a-release) shows how to check the signatures.
 
 `gozen version` prints the installed version, and [Getting started](/getting-started/) creates a first game. `new`, `check` and simulation need no display; `run` needs the graphics runtime [below](#what-the-window-needs), and the inference tools need what [Production tools](/production-tools/) lists.
