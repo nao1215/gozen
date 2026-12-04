@@ -192,6 +192,18 @@ Download a binary from [Releases](https://github.com/nao1215/gozen/releases), or
 brew install --cask nao1215/tap/gozen
 ```
 
+On Windows, install with [Scoop](https://scoop.sh/):
+
+<!-- verify: skip adds the Scoop bucket, outside the repository -->
+```sh
+scoop bucket add nao1215 https://github.com/nao1215/scoop-bucket
+```
+
+<!-- verify: skip installs from the Scoop bucket, outside the repository -->
+```sh
+scoop install gozen
+```
+
 With Go 1.26.11 or later:
 
 ```sh

@@ -201,4 +201,16 @@ Start the game with `--dev` and these keys work while you play.
 go install github.com/nao1215/gozen/cmd/gozen@latest
 ```
 
+On Windows, [Scoop](https://scoop.sh/) installs the prebuilt binary:
+
+<!-- verify: skip adds the Scoop bucket, outside the repository -->
+```shell
+scoop bucket add nao1215 https://github.com/nao1215/scoop-bucket
+```
+
+<!-- verify: skip installs from the Scoop bucket, outside the repository -->
+```shell
+scoop install gozen
+```
+
 The [install page](/install/) lists the graphics libraries for each OS.
