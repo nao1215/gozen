@@ -338,8 +338,6 @@ jobs:
           xvfb: true
       # The release binary (checksum checked) instead of go install: no build in each job.
       - uses: nao1215/setup-atago@e573acee4be10bbfc6089f3319cb406918d566fa # v0.1.6
-        with:
-          version: v0.31.0
       - name: Install runtime license collector
         if: runner.os == 'Linux'
         run: go install github.com/google/go-licenses/v2@v2.0.1
@@ -417,8 +415,6 @@ jobs:
       # The release binary (checksum checked) instead of go install: no build in each job.
       - uses: nao1215/setup-atago@e573acee4be10bbfc6089f3319cb406918d566fa # v0.1.6
         if: needs.changes.outputs.code != 'false'
-        with:
-          version: v0.31.0
       - name: Build and exercise native CLI binaries
         if: needs.changes.outputs.code != 'false'
         shell: pwsh
