@@ -337,7 +337,7 @@ jobs:
         with:
           xvfb: true
       # The release binary (checksum checked) instead of go install: no build in each job.
-      - uses: nao1215/setup-atago@e573acee4be10bbfc6089f3319cb406918d566fa # v0.1.6
+      - uses: nao1215/setup-atago@952c21b9196bfa87f3b457b0cd8d0c7de3cc459d # v0.1.7
       - name: Install runtime license collector
         if: runner.os == 'Linux'
         run: go install github.com/google/go-licenses/v2@v2.0.1
@@ -413,7 +413,7 @@ jobs:
           $env:PATH = $posixTools + [IO.Path]::PathSeparator + $env:PATH
           Get-Command make, sh, grep -ErrorAction Stop | Out-Null
       # The release binary (checksum checked) instead of go install: no build in each job.
-      - uses: nao1215/setup-atago@e573acee4be10bbfc6089f3319cb406918d566fa # v0.1.6
+      - uses: nao1215/setup-atago@952c21b9196bfa87f3b457b0cd8d0c7de3cc459d # v0.1.7
         if: needs.changes.outputs.code != 'false'
       - name: Build and exercise native CLI binaries
         if: needs.changes.outputs.code != 'false'

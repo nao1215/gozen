@@ -104,7 +104,7 @@ jobs:
           path: ${{ runner.temp }}/apt-debs
           key: ${{ steps.apt-key.outputs.key }}
 
-      - uses: nao1215/setup-atago@e573acee4be10bbfc6089f3319cb406918d566fa # v0.1.6
+      - uses: nao1215/setup-atago@952c21b9196bfa87f3b457b0cd8d0c7de3cc459d # v0.1.7
 
       - name: Install go-licenses
         run: go install github.com/google/go-licenses/v2@v2.0.1
@@ -174,7 +174,7 @@ jobs:
           name: dist-snapshot
           path: dist
 
-      - uses: nao1215/setup-atago@e573acee4be10bbfc6089f3319cb406918d566fa # v0.1.6
+      - uses: nao1215/setup-atago@952c21b9196bfa87f3b457b0cd8d0c7de3cc459d # v0.1.7
 
       # Ubuntu packages come from a cache keyed by the runner image when it has them
       # (scripts/ci_apt_install.sh); main saves what it downloaded.
@@ -229,7 +229,7 @@ jobs:
           name: dist-snapshot
           path: dist
 
-      - uses: nao1215/setup-atago@e573acee4be10bbfc6089f3319cb406918d566fa # v0.1.6
+      - uses: nao1215/setup-atago@952c21b9196bfa87f3b457b0cd8d0c7de3cc459d # v0.1.7
 
       - name: Smoke-test the macOS artifacts
         if: runner.os == 'macOS'
