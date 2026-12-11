@@ -77,7 +77,7 @@ jobs:
         with:
           xvfb: true
 
-      - uses: nao1215/setup-atago@e573acee4be10bbfc6089f3319cb406918d566fa # v0.1.6
+      - uses: nao1215/setup-atago@952c21b9196bfa87f3b457b0cd8d0c7de3cc459d # v0.1.7
 
       - name: Run tests with coverage
         run: xvfb-run --auto-servernum --error-file=/dev/stderr make coverage
