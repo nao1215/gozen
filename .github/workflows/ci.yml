@@ -48,7 +48,7 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
-      - uses: nao1215/setup-ebitengine@cfefbee9dc7af161aebb2c8d36c07a0e1727271a # v1.0.0
+      - uses: nao1215/setup-ebitengine@083da332e3672733b738b2c44e7f20beb2e0fa17 # v1.0.1
         with:
           xvfb: true
       - run: go vet ./...
@@ -269,7 +269,7 @@ jobs:
         with:
           path: ${{ runner.temp }}/apt-debs
           key: ${{ steps.apt-key.outputs.key }}
-      - uses: nao1215/setup-ebitengine@cfefbee9dc7af161aebb2c8d36c07a0e1727271a # v1.0.0
+      - uses: nao1215/setup-ebitengine@083da332e3672733b738b2c44e7f20beb2e0fa17 # v1.0.1
         with:
           xvfb: true
       - name: Install recording tools on macOS
@@ -336,7 +336,7 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: stable
-      - uses: nao1215/setup-ebitengine@cfefbee9dc7af161aebb2c8d36c07a0e1727271a # v1.0.0
+      - uses: nao1215/setup-ebitengine@083da332e3672733b738b2c44e7f20beb2e0fa17 # v1.0.1
         with:
           xvfb: true
       # The release binary (checksum checked) instead of go install: no build in each job.
@@ -597,7 +597,7 @@ jobs:
             ~/.cache/go-build
           key: go-${{ runner.os }}-${{ github.job }}-${{ steps.go.outputs.go-version }}-${{ hashFiles('**/go.sum') }}-${{ github.sha }}
           restore-keys: go-${{ runner.os }}-${{ github.job }}-${{ steps.go.outputs.go-version }}-${{ hashFiles('**/go.sum') }}-
-      - uses: nao1215/setup-ebitengine@cfefbee9dc7af161aebb2c8d36c07a0e1727271a # v1.0.0
+      - uses: nao1215/setup-ebitengine@083da332e3672733b738b2c44e7f20beb2e0fa17 # v1.0.1
       - name: Vet, check and test the Go Zen sample (its screens are in the graphics job)
         run: make go-zen
       - name: Vet, check and test the novel sample (its screens are in the graphics job)
@@ -629,7 +629,7 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
-      - uses: nao1215/setup-ebitengine@cfefbee9dc7af161aebb2c8d36c07a0e1727271a # v1.0.0
+      - uses: nao1215/setup-ebitengine@083da332e3672733b738b2c44e7f20beb2e0fa17 # v1.0.1
         with:
           xvfb: true
       - name: Check the named section's speed budget

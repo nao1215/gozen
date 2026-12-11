@@ -125,7 +125,7 @@ jobs:
         with:
           path: ${{ runner.temp }}/apt-debs
           key: ${{ steps.apt-key.outputs.key }}
-      - uses: nao1215/setup-ebitengine@cfefbee9dc7af161aebb2c8d36c07a0e1727271a # v1.0.0
+      - uses: nao1215/setup-ebitengine@083da332e3672733b738b2c44e7f20beb2e0fa17 # v1.0.1
         if: steps.scope.outputs.run == 'true'
         with:
           xvfb: true
@@ -185,7 +185,7 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: examples/${{ matrix.sample }}/go.mod
-      - uses: nao1215/setup-ebitengine@cfefbee9dc7af161aebb2c8d36c07a0e1727271a # v1.0.0
+      - uses: nao1215/setup-ebitengine@083da332e3672733b738b2c44e7f20beb2e0fa17 # v1.0.1
         with:
           xvfb: true
       - name: Check the screens of the sample under Xvfb
@@ -226,7 +226,7 @@ jobs:
           restore-keys: go-${{ runner.os }}-${{ github.job }}-${{ steps.go.outputs.go-version }}-${{ hashFiles('**/go.sum') }}-
       # One step runs the sample game under xvfb-run (website/content/install.md).
       - if: steps.scope.outputs.docs_runtime != 'false'
-        uses: nao1215/setup-ebitengine@cfefbee9dc7af161aebb2c8d36c07a0e1727271a # v1.0.0
+        uses: nao1215/setup-ebitengine@083da332e3672733b738b2c44e7f20beb2e0fa17 # v1.0.1
         with:
           xvfb: true
       - name: Run the steps of README.md and the website
