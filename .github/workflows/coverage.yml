@@ -73,7 +73,7 @@ jobs:
           key: go-${{ runner.os }}-${{ github.job }}-${{ steps.go.outputs.go-version }}-${{ hashFiles('**/go.sum') }}-${{ github.sha }}
           restore-keys: go-${{ runner.os }}-${{ github.job }}-${{ steps.go.outputs.go-version }}-${{ hashFiles('**/go.sum') }}-
 
-      - uses: nao1215/setup-ebitengine@cfefbee9dc7af161aebb2c8d36c07a0e1727271a # v1.0.0
+      - uses: nao1215/setup-ebitengine@083da332e3672733b738b2c44e7f20beb2e0fa17 # v1.0.1
         with:
           xvfb: true
 
