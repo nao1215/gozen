@@ -204,7 +204,7 @@ scoop bucket add nao1215 https://github.com/nao1215/scoop-bucket
 scoop install gozen
 ```
 
-With Go 1.26.11 or later:
+With Go 1.26.12 or later:
 
 ```sh
 go install github.com/nao1215/gozen/cmd/gozen@latest

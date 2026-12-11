@@ -1,6 +1,6 @@
 module github.com/nao1215/gozen/examples/novel
 
-go 1.26.11
+go 1.26.12
 
 require github.com/nao1215/gozen v0.0.0
 

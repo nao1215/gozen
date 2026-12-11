@@ -4,7 +4,7 @@ description: Install the Gozen binary without a programming toolchain, and prepa
 weight: 10
 ---
 
-Making and playing games needs only the prebuilt `gozen` binary for your operating system. Go 1.26.11 or later is needed only to build the engine.
+Making and playing games needs only the prebuilt `gozen` binary for your operating system. Go 1.26.12 or later is needed only to build the engine.
 
 ## The gozen command
 
