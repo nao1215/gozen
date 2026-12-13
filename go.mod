@@ -7,12 +7,12 @@ tool github.com/nao1215/gozen/cmd/internal/dango
 require (
 	github.com/deepteams/webp v1.2.9
 	github.com/goccy/go-yaml v1.19.2
-	github.com/hajimehoshi/ebiten/v2 v2.10.6
-	github.com/nao1215/markdown v1.1.2
+	github.com/hajimehoshi/ebiten/v2 v2.10.7
+	github.com/nao1215/markdown v1.3.0
 	github.com/spf13/pflag v1.1.0
 	github.com/yalue/onnxruntime_go v1.38.0
-	golang.org/x/image v0.48.0
-	golang.org/x/text v0.44.0
+	golang.org/x/image v0.49.0
+	golang.org/x/text v0.45.0
 	pgregory.net/rapid v1.3.0
 	rsc.io/qr v0.2.0
 )
@@ -27,7 +27,7 @@ require (
 	github.com/ebitengine/purego v0.11.3 // indirect
 	github.com/fatih/color v1.19.0 // indirect
 	github.com/go-text/typesetting v0.3.5 // indirect
-	github.com/goccy/go-json v0.11.2 // indirect
+	github.com/goccy/go-json v0.12.0 // indirect
 	github.com/jfreymuth/oggvorbis v1.0.5 // indirect
 	github.com/jfreymuth/pulse v0.1.3 // indirect
 	github.com/jfreymuth/vorbis v1.0.2 // indirect
@@ -41,5 +41,5 @@ require (
 	github.com/olekukonko/tablewriter v1.1.5 // indirect
 	github.com/srwiley/rasterx v0.0.0-20220730225603-2ab79fcdd4ef // indirect
 	golang.org/x/sync v0.25.0 // indirect
-	golang.org/x/sys v0.50.0 // indirect
+	golang.org/x/sys v0.51.0 // indirect
 )
