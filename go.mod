@@ -11,8 +11,8 @@ require (
 	github.com/nao1215/markdown v1.1.2
 	github.com/spf13/pflag v1.1.0
 	github.com/yalue/onnxruntime_go v1.38.0
-	golang.org/x/image v0.48.0
-	golang.org/x/text v0.44.0
+	golang.org/x/image v0.49.0
+	golang.org/x/text v0.45.0
 	pgregory.net/rapid v1.3.0
 	rsc.io/qr v0.2.0
 )
@@ -41,5 +41,5 @@ require (
 	github.com/olekukonko/tablewriter v1.1.5 // indirect
 	github.com/srwiley/rasterx v0.0.0-20220730225603-2ab79fcdd4ef // indirect
 	golang.org/x/sync v0.25.0 // indirect
-	golang.org/x/sys v0.50.0 // indirect
+	golang.org/x/sys v0.51.0 // indirect
 )
