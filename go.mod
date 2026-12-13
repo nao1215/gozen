@@ -7,7 +7,7 @@ tool github.com/nao1215/gozen/cmd/internal/dango
 require (
 	github.com/deepteams/webp v1.2.9
 	github.com/goccy/go-yaml v1.19.2
-	github.com/hajimehoshi/ebiten/v2 v2.10.6
+	github.com/hajimehoshi/ebiten/v2 v2.10.7
 	github.com/nao1215/markdown v1.1.2
 	github.com/spf13/pflag v1.1.0
 	github.com/yalue/onnxruntime_go v1.38.0
