@@ -142,7 +142,7 @@ func Publish(dst string, protected []string, build func(string) error) (err erro
 	if made != "" {
 		defer func() {
 			if err != nil {
-				err = errors.Join(err, os.RemoveAll(made))
+				err = errors.Join(err, removeMade(filepath.Dir(dst), made))
 			}
 		}()
 	}
@@ -161,6 +161,21 @@ func Publish(dst string, protected []string, build func(string) error) (err erro
 		return errors.Join(err, os.RemoveAll(dst))
 	}
 	return nil
+}
+
+// removeMade removes dir and its parents up to and including top, deepest
+// first, and stops at the first one it cannot remove. It removes only empty
+// directories, never a tree: a top that is wrong, such as an older directory,
+// cannot take files with it.
+func removeMade(dir, top string) error {
+	for p := dir; ; p = filepath.Dir(p) {
+		if err := os.Remove(p); err != nil {
+			return err
+		}
+		if p == top || filepath.Dir(p) == p {
+			return nil
+		}
+	}
 }
 
 // WriteNew creates a file exclusively and reports both write and close failures.
