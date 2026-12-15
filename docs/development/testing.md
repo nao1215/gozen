@@ -81,7 +81,17 @@ How the tools were chosen:
 - gopter was not used: it is no longer maintained and needs reflection-based generators.
 - Go's native fuzzing (`go test -fuzz`) stays in the nightly Fuzz workflow: it needs minutes to explore, and in a normal run it only replays its seed corpus.
 
-Older tests that draw inputs with `math/rand` (`internal/base/expr/property_test.go` and others) keep their fixed seeds. Mutation testing is not part of the checks: it takes hours on a module of this size.
+Older tests that draw inputs with `math/rand` (`internal/base/expr/property_test.go` and others) keep their fixed seeds.
+
+## Mutation testing
+
+The [Mutation workflow](../../.github/workflows/mutation.yml) runs [gomagi](https://github.com/nao1215/gomagi), which changes one expression at a time and checks that some test fails. On a pull request it mutates only the changed lines. Every Sunday it mutates the whole module but `internal/screen/play`, in eight shards, and a shard fails below `--min-score 70`.
+
+Baseline, measured on 2026-12-15 with gomagi v0.7.2, 4 workers, under Xvfb on a 32-CPU workstation, `internal/screen/play` left out: 17,646 killed, 6,253 lived, 1,353 not covered and 256 timed out, a mutation score of 73.84% and a mutant coverage of 94.70%, in 1h52m. That run lacks `cmd/internal/cli`, `internal/base/savefile`, `internal/rules/field` and `examples/puppet`, about 250 mutants: a mutant of `Publish` made a test remove the system temporary directory, test binaries included. `Publish` now removes only the empty directories it made, so no mutant of it can do that. One shard of six took 42 minutes and scored 74.93%. The floor of 70 sits a few points below, because the rapid properties draw new cases every run.
+
+`internal/screen/play` is left out of the weekly run because one run of its tests holds about 10 GB, so a 16 GB runner fits one at a time, and a fortieth of its about 28,000 mutants took 26 minutes on one worker, about 17 hours in all, for a score of 36% on that fortieth. Its changed lines are still mutated on pull requests, with one worker and a 12 GB memory limit.
+
+Locally, `xvfb-run --auto-servernum gomagi run --workers 4 --exclude '^internal/screen/play/' ./...` repeats the weekly run in one process.
 
 ## CI
 

@@ -267,3 +267,26 @@ func TestFailedPublishRemovesTheParentsItMade(t *testing.T) {
 		t.Fatalf("the failed Publish removed a directory it did not make: %v", statErr)
 	}
 }
+
+// The cleanup of a failed Publish removes only empty directories: given a top
+// that holds a file, as a wrong top would, it stops there and keeps the file.
+func TestRemoveMadeKeepsADirectoryWithFiles(t *testing.T) {
+	root := t.TempDir()
+	keep := filepath.Join(root, "keep.txt")
+	if err := os.WriteFile(keep, []byte("keep"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	dir := filepath.Join(root, "a", "b")
+	if err := os.MkdirAll(dir, 0o750); err != nil {
+		t.Fatal(err)
+	}
+	if err := removeMade(dir, root); err == nil {
+		t.Fatal("want an error from the directory that holds a file")
+	}
+	if _, err := os.Stat(filepath.Join(root, "a")); err == nil {
+		t.Fatal("the empty directories below the file were left")
+	}
+	if b, err := os.ReadFile(keep); err != nil || string(b) != "keep" { //nolint:gosec // Test-owned path under t.TempDir.
+		t.Fatalf("the file was not kept: %q %v", b, err)
+	}
+}
