@@ -1,0 +1,107 @@
+name: Mutation
+# Mutation testing rewrites one expression at a time and checks that a test
+# fails. gomagi holds every mutant of a package in one test binary and runs
+# only the tests that reach each one.
+#
+# - On a pull request, only the lines it changes are mutated (--diff).
+# - Weekly, the whole module but internal/screen/play is mutated, split into
+#   eight shards that run side by side. The whole of it took 1h52m with 4
+#   workers on a 32-CPU workstation on 2026-12-15, and one sixth of it 42
+#   minutes: every shard builds each package and measures which tests reach
+#   which lines before it runs its part, and that costs about ten minutes
+#   whatever the shard count.
+#
+# internal/screen/play is left out of the weekly run: one run of its tests
+# holds about 10 GB, so a 16 GB runner fits one at a time, and a fortieth
+# of its about 28,000 mutants took 26 minutes on one worker, about 17 hours
+# in all. Its changed lines are still mutated on pull requests, one test
+# binary at a time.
+#
+# The baseline score is recorded in docs/development/testing.md; --min-score
+# sits a few points below it (the rapid properties draw new cases every run,
+# so the score moves a little), and a shard fails when tests stop killing
+# mutants they used to kill. Pull requests have no floor: a few changed lines
+# give too few mutants for a stable score, and the LIVED list is the output.
+#
+# While the repository is private, the job is skipped to save the Actions
+# budget (docs/development/ci.md); a manual run still works.
+on:
+  schedule:
+    - cron: '0 2 * * 0'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '**.go'
+      - go.mod
+      - go.sum
+      - .github/workflows/mutation.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  diff:
+    name: mutation (changed lines)
+    if: github.event_name == 'pull_request' && !github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      # The screen packages link Ebitengine and their tests open a window.
+      - uses: nao1215/setup-ebitengine@083da332e3672733b738b2c44e7f20beb2e0fa17 # v1.0.1
+        with:
+          xvfb: true
+      - uses: nao1215/setup-gomagi@9477e2d6387b7f41b36c6ec184284d5c1b5a9676 # v0.1.0
+      # One worker and a 12 GB limit: the tests of internal/screen/play hold
+      # about 10 GB, and two of them at once do not fit the runner.
+      - name: Mutate the lines this pull request changes
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: xvfb-run --auto-servernum gomagi run --workers 1 --memory-limit 12288 --diff "$BASE_SHA" --output mutation.html ./...
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: mutation-diff
+          path: mutation.html
+          if-no-files-found: ignore
+
+  full:
+    name: mutation (shard ${{ matrix.shard }}/8)
+    if: github.event_name != 'pull_request' && (!github.event.repository.private || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - uses: nao1215/setup-ebitengine@083da332e3672733b738b2c44e7f20beb2e0fa17 # v1.0.1
+        with:
+          xvfb: true
+      - uses: nao1215/setup-gomagi@9477e2d6387b7f41b36c6ec184284d5c1b5a9676 # v0.1.0
+      - name: Mutate one shard of the module
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: xvfb-run --auto-servernum gomagi run --workers 4 --min-score 70 --shard "${SHARD}/8" --exclude '^internal/screen/play/' --output "mutation-${SHARD}.html" ./...
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: mutation-shard-${{ matrix.shard }}
+          path: mutation-${{ matrix.shard }}.html
+          if-no-files-found: ignore
