@@ -20,6 +20,6 @@ jobs:
       # Production code only, and without G104, as in .golangci.yml: errcheck
       # already checks every ignored error. Suppress a finding with
       # `// #nosec G123 -- reason`, which golangci-lint's gosec also honors.
-      - uses: securego/gosec@244f1f6f4d1d0d14f89e79a73dab1219eabb5228 # v2.30.0 post-release action image fix
+      - uses: securego/gosec@69fbb8caa186ff4bf9b96fe4c9f580aef2bffa5e # v2.30.0 post-release action image fix
         with:
           args: '-exclude=G104 ./...'
