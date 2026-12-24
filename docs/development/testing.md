@@ -4,7 +4,7 @@
 
 The lower bound of Go is 1.26.12, at `go.mod:3`. Normal tests check the contracts of the base to app levels, shared internals, the neutral test game and loading of the samples. They do not initialize a screen, audio or inference. Normal tests and builds need no Xvfb, ONNX shared library, model or game assets. The cgo build of mosaic uses a C compiler. A test also runs that detects the form of paths of common personal environments and private host names. It does not replace checks for content specific to a work.
 
-lint uses golangci-lint v2.14.0 (the linters and formatters are in `.golangci.yml`), the dependency direction uses go-arch-lint v1.19.0 (config version 3), workflow syntax uses actionlint v1.7.12, and workflow security uses zizmor v1.31.1 (its policy is in `.github/zizmor.yml`). Go's work cache and temporary directory need write permission. In a restricted environment, point `GOCACHE`, `GOTMPDIR` and `GOLANGCI_LINT_CACHE` to writable places, and create the directories first.
+lint uses golangci-lint v2.16.0 (the linters and formatters are in `.golangci.yml`), the dependency direction uses go-arch-lint v1.19.0 (config version 3), workflow syntax uses actionlint v1.7.12, and workflow security uses zizmor v1.31.1 (its policy is in `.github/zizmor.yml`). Go's work cache and temporary directory need write permission. In a restricted environment, point `GOCACHE`, `GOTMPDIR` and `GOLANGCI_LINT_CACHE` to writable places, and create the directories first.
 
 ```sh
 go install github.com/fe3dback/go-arch-lint@v1.19.0
@@ -12,7 +12,7 @@ go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
 pipx install zizmor==1.31.1
 ```
 
-golangci-lint is not installed: `make lint` builds and runs it with `go run` under `GOTOOLCHAIN=go1.27.2` (`LINT_GO` in the Makefile), the same Go as the CI lint job. gofmt's output changes between Go releases (Go 1.27 aligns map literals with wide characters differently from 1.26), so a golangci-lint built with another Go reports formatting that CI does not, or misses what CI reports. The first run downloads that toolchain. Without Make, run `GOTOOLCHAIN=go1.27.2 go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.14.0 run ./...` and the same with `fmt --diff` (in PowerShell, set `$env:GOTOOLCHAIN` first).
+golangci-lint is not installed: `make lint` builds and runs it with `go run` under `GOTOOLCHAIN=go1.27.2` (`LINT_GO` in the Makefile), the same Go as the CI lint job. gofmt's output changes between Go releases (Go 1.27 aligns map literals with wide characters differently from 1.26), so a golangci-lint built with another Go reports formatting that CI does not, or misses what CI reports. The first run downloads that toolchain. Without Make, run `GOTOOLCHAIN=go1.27.2 go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.16.0 run ./...` and the same with `fmt --diff` (in PowerShell, set `$env:GOTOOLCHAIN` first).
 
 The declared dependency versions are at `go.mod:5`. T3 actually uses go-yaml, Ebitengine and x/image. In an environment that needs to fetch dependencies, run `go mod download`.
 

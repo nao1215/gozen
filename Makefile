@@ -10,7 +10,7 @@ ARCH_LINT ?= GOTOOLCHAIN=$(LINT_GO) $(GO) run github.com/fe3dback/go-arch-lint@$
 # Go is installed. go.mod's go line stays the minimum; tests keep running on the
 # minimum and on stable. Bump LINT_GO together with the lint job's go-version.
 LINT_GO ?= go1.27.2
-GOLANGCI_LINT_VERSION ?= v2.14.0
+GOLANGCI_LINT_VERSION ?= v2.16.0
 GOLANGCI_LINT ?= GOTOOLCHAIN=$(LINT_GO) $(GO) run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@$(GOLANGCI_LINT_VERSION)
 ATAGO ?= atago
 GRAPHICS_JOBS ?= 4
