@@ -31,7 +31,7 @@ func (r Box) Hits(cell image.Rectangle) bool { return image.Rectangle(r).Overlap
 type Polygon []image.Point
 
 func (p Polygon) Bounds() image.Rectangle {
-	if len(p) == 0 {
+	if len(p) < 1 {
 		return image.Rectangle{}
 	}
 	r := image.Rectangle{Min: p[0], Max: p[0]}
