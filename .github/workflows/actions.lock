@@ -17,6 +17,7 @@ workflows:
         - 'actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5'
         - 'nao1215/setup-atago@952c21b9196bfa87f3b457b0cd8d0c7de3cc459d'
         - 'nao1215/setup-ebitengine@083da332e3672733b738b2c44e7f20beb2e0fa17'
+    '.github/workflows/commit-trailers.yml': []
     '.github/workflows/coverage.yml':
         - 'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9'
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
