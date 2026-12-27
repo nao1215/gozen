@@ -61,7 +61,7 @@ jobs:
       - uses: nao1215/setup-ebitengine@083da332e3672733b738b2c44e7f20beb2e0fa17 # v1.0.1
         with:
           xvfb: true
-      - uses: nao1215/setup-gomagi@9477e2d6387b7f41b36c6ec184284d5c1b5a9676 # v0.1.0
+      - uses: nao1215/setup-gomagi@f5db839d04e988218eaf23a80469941bf6ed67cc # v0.2.0
       # One worker and a 12 GB limit: the tests of internal/screen/play hold
       # about 10 GB, and two of them at once do not fit the runner.
       - name: Mutate the lines this pull request changes
@@ -94,7 +94,7 @@ jobs:
       - uses: nao1215/setup-ebitengine@083da332e3672733b738b2c44e7f20beb2e0fa17 # v1.0.1
         with:
           xvfb: true
-      - uses: nao1215/setup-gomagi@9477e2d6387b7f41b36c6ec184284d5c1b5a9676 # v0.1.0
+      - uses: nao1215/setup-gomagi@f5db839d04e988218eaf23a80469941bf6ed67cc # v0.2.0
       - name: Mutate one shard of the module
         env:
           SHARD: ${{ matrix.shard }}
