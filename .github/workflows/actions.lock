@@ -75,7 +75,7 @@ workflows:
         - 'actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5'
         - 'reviewdog/action-actionlint@63472f129a96809089d4399247e62e489ab2d3ec'
         - 'reviewdog/action-golangci-lint@284129a3ac23bc5d8ac1522e0b6511df74a8836d'
-        - 'reviewdog/action-misspell@ebdfc4655a67997a255a63b9e4b71abf32c98e6b'
+        - 'reviewdog/action-misspell@e7d3587f2dc1c4648266ac00a4ab7142273e8300'
     '.github/workflows/scorecard.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9'
@@ -255,9 +255,9 @@ dependencies:
         commit: 'sha1-284129a3ac23bc5d8ac1522e0b6511df74a8836d'
         owner_id: 48765237
         repo_id: 208542589
-    'reviewdog/action-misspell@ebdfc4655a67997a255a63b9e4b71abf32c98e6b':
-        ref: 'v1.31.1'
-        commit: 'sha1-ebdfc4655a67997a255a63b9e4b71abf32c98e6b'
+    'reviewdog/action-misspell@e7d3587f2dc1c4648266ac00a4ab7142273e8300':
+        ref: 'v1.31.2'
+        commit: 'sha1-e7d3587f2dc1c4648266ac00a4ab7142273e8300'
         owner_id: 48765237
         repo_id: 208637003
     'securego/gosec@69fbb8caa186ff4bf9b96fe4c9f580aef2bffa5e':
